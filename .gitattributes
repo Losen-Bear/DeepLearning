@@ -1,0 +1,8 @@
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.npz binary
+*.bz2 binary
+data/handwriting/**/*.json -text
+src/train.py -text whitespace=cr-at-eol
+results/sources/train-first.py -text whitespace=cr-at-eol

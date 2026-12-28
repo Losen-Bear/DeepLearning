@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>一笔之差 | 第 4 组深度学习大作业</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f6f8f6;color:#192f30;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1050px;margin:auto;padding:28px 34px 46px}header,footer{color:#4c6663;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}header{margin-bottom:24px}header strong{color:#00685c;display:flex;gap:12px;align-items:center}header svg{width:28px;height:28px}
+a{color:#00695e;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#7fb6aa}a:hover{color:#004139;text-decoration-color:currentColor}a:focus-visible{outline:3px solid #cf662b;outline-offset:3px}
+h1,h2,p,ol{margin:0}h1{letter-spacing:.01em;font-size:clamp(32px,4.6vw,48px);line-height:1.2}h2{font-size:21px;line-height:1.4;margin-bottom:14px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#0c433e;color:white;border-radius:18px;padding:32px 38px}
+.intro p{max-width:600px;margin:13px 0 18px;color:#d2eee7}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.actions a{display:inline-block;font-weight:600;color:white;border:1px solid #78a9a3;padding:9px 18px;border-radius:9px;text-decoration:none}.actions a:first-child{background:#c7f7dc;color:#103f35;border-color:#c7f7dc}.actions a:hover{background:white;color:#0c433e}.qr{flex:0 0 148px;text-align:center;color:#d2eee7;font-size:14px}.qr img{width:148px;border-radius:10px;display:block;margin:auto auto 6px}
+section{margin-top:28px}.links{background:white;border:1px solid #d9e4e1;border-radius:12px;padding:0 20px}
+.entry{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid #e1ebe8;padding:15px 0}.entry:last-child{border:0}
+.entry span{font-size:15px;font-weight:bold;color:#00685c}.entry strong{font-size:17px}.entry p,small{color:#4e6663;font-size:14px}.formats{display:flex;gap:16px;white-space:nowrap;font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.grid article{background:#fff;padding:22px;border:1px solid #d9e4e1;border-radius:12px}.grid article p,.grid nav{margin:10px 0 0}.grid nav{display:flex;gap:7px 18px;flex-wrap:wrap}
+ol{padding-left:23px}li{padding-left:3px;margin:5px 0}li::marker{color:#00685c;font-weight:bold}pre{margin:12px 0 6px;padding:12px 15px;border-radius:8px;background:#f2f6f5;white-space:pre-wrap;font:14px/1.7 Consolas,monospace;overflow-wrap:anywhere}code{font:15px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.course{border-top:1px solid #d4e2de;padding-top:22px}.course nav{display:flex;flex-wrap:wrap;gap:12px 24px}.course p{margin-top:12px;color:#4e6663;font-size:14px}
+footer{margin-top:26px;padding-top:18px;border-top:1px solid #d4e2de;flex-wrap:wrap}
+@media(max-width:730px){main{padding:18px 15px 32px}header{font-size:12px;margin-bottom:16px}header strong{gap:6px}header svg{width:22px;height:22px}.intro{padding:22px 19px}.qr{display:none}.grid{display:block}.grid article{padding:17px;margin-bottom:15px}.entry{grid-template-columns:24px 1fr;gap:6px 10px}.formats{grid-column:2}.links{padding:0 14px}.actions a{padding:9px 12px;font-size:15px}.actions{gap:8px}.course nav{gap:10px 18px}section{margin-top:23px}}
+</style>
+</head>
+<body><main>
+<header><strong><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#007265"/><path d="M29 10H18a10 10 0 1 0 0 20h11M8 20h20M27 5 14 35" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/></svg>深度学习大作业　第四组</strong><span>组内资料　2026.12.27</span></header>
+<div class="intro">
+<div><h1>一笔之差</h1><p>用 MiniDL 识别八种易混淆的手写数学符号，检验行列投影能否帮助模型分辨细小的横线和斜杠。</p>
+<div class="actions"><a href="https://inkmath-g04-cxfiow.wigglycurio2048.chatgpt.site" rel="noreferrer" target="_blank">打开在线采集页 ↗</a><a href="01-组员资料/G04-手写采集与复核.html">离线采集</a></div></div>
+<div class="qr"><img alt="手机扫描打开采集页" src="01-组员资料/采集入口.png">扫码在手机上书写</div></div>
+<section><h2>先看这三份材料</h2><div class="links">
+<div class="entry"><span>01</span><div><strong>手机采集与同伴复核</strong><p>查看书写步骤、交接顺序和遇到下载问题时的处理办法。</p></div><div class="formats"><a href="01-组员资料/01-手机采集与同伴复核.pdf">PDF · 2 页</a><a href="02-实验项目/文档源文件/01-手机采集与同伴复核.html">网页版</a></div></div>
+<div class="entry"><span>02</span><div><strong>项目方案与五人分工</strong><p>了解八类符号的判定标准、模型结构和每个人要复核的内容。</p></div><div class="formats"><a href="01-组员资料/02-项目方案与五人分工.pdf">PDF · 3 页</a><a href="02-实验项目/文档源文件/02-项目方案与五人分工.html">网页版</a></div></div>
+<div class="entry"><span>03</span><div><strong>公开数据实验与答辩要点</strong><p>阅读模型对照、训练曲线、真实误例和答辩提问。</p></div><div class="formats"><a href="01-组员资料/03-公开数据实验与答辩要点.pdf">PDF · 4 页</a><a href="02-实验项目/文档源文件/03-公开数据实验与答辩要点.html">网页版</a></div></div>
+</div></section>
+<section class="grid"><article><h2>每个人写一份，审一份</h2>
+<ol><li>确认自己的 A–E 编号，按提示写两轮，每轮 8 个。已经交过的同学无需重复。</li>
+<li>把导出的 <code>raw.json</code> 文件按 <b>A → B → C → D → E → A</b> 私发给下一位。</li>
+<li>用自己的编号打开“同伴复核”，导入上一位的文件。看不清就点“无法辨认”。</li>
+<li>导出带 <code>by</code> 的 JSON 文件，私发给组长。网页不自动上传笔迹。</li></ol>
+<nav><a href="01-组员资料/00-可直接转发的群通知.txt">群通知</a><a href="01-组员资料/采集入口.png">采集二维码</a></nav>
+</article><article><h2>用已保存的权重复核结果</h2>
+<p>公开集共 8,479 张，7 种配置各训练 3 次。数据和权重都在包里。在 <b>02-实验项目</b> 文件夹中打开终端，首次使用时安装依赖。</p>
+<pre>python -m pip install -r requirements.txt
+python -B 实验/check_math.py
+python -B 实验/audit.py</pre>
+<small>以上步骤会核对模型与预测，无需重新训练。组内手写测试仍待收齐真实复核文件。</small>
+<nav><a href="../../README.md">项目说明</a><a href="../../results/public/summary.csv">实验汇总</a><a href="../../results/figures/E6-42-混淆矩阵.png">混淆矩阵</a><a href="../../results/figures/E6-42-误例选读.png">错误样本</a><a href="../../docs/ai-review.md">AI 与人工复核记录</a></nav>
+</article></section>
+<section class="course"><h2>课程要求与报告模板</h2>
+<nav><a href="03-课程资料/大作业提交要求-2026.pdf">提交要求</a><a href="03-课程资料/readme.md">课程通知</a><a href="03-课程资料/深度学习大作业范例.pdf">报告范例</a><a href="03-课程资料/深度学习大作业模版.zip">LaTeX 模板</a><a href="03-课程资料/使用指南.pdf">模板使用指南</a><a href="03-课程资料/第4组-组内评分-空表.csv">五人评分空表</a><a href="03-课程资料/MiniDL-Base.zip">MiniDL 原包</a></nav>
+<p>答辩时间按课程通知为 12 月 31 日 14:00，每组不超过 10 分钟。方案里的组内排期供参考。评分表请按实际贡献填写，提交时另存为「第4组-组内评分.xlsx」。</p></section>
+<footer><span>仅供组内交流。总包含数据集，课程提交时请另行整理附件。</span><a href="00-阅读说明.txt">纯文字说明</a></footer>
+</main></body></html>

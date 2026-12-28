@@ -1,0 +1,30 @@
+{
+  "received": 80,
+  "missing": [],
+  "accepted": 80,
+  "agreement": 1.0,
+  "counts": {
+    "∈": 10,
+    "∉": 10,
+    "⊂": 10,
+    "⊆": 10,
+    "⊃": 10,
+    "⊇": 10,
+    "∃": 10,
+    "∄": 10
+  },
+  "inputs": {
+    "G04-A-by-B.json": "53dab0cb907f7bcfd49087ea8f68e882ae415f049e80cf13a5fc7e38df3ab172",
+    "G04-B-by-C.json": "5cd4d6cc3475e3b7d230f3d20742c0b3a3d19126a38bcff13e4a179d4d1ac730",
+    "G04-C-by-D.json": "93f0e9e91e4b4f3a05d900c4df3f377b348c0e8d8068ad8132e23921f6fd724a",
+    "G04-D-by-E.json": "8a26cc6ecd660deff860317208fbc5dcdf179ba661bfcf8f949bef7b2d1024a5",
+    "G04-E-by-A.json": "6437b2af51da0721a8170039239ada340454abf031547562fba4d9a0df125b45"
+  },
+  "raw_inputs": {
+    "G04-A-raw.json": "5a156888667db7afb2c06028ca009bbee9f0f027667a419ae767d922f7ee2f96",
+    "G04-B-raw.json": "a68d397432171e865be08da4a8abc825db0a6f4a3171bb0d6f3ee114fd16a6dd",
+    "G04-C-raw.json": "6ffda895af7d7a5b49a3775a4e757f6b87109e17f4469fac6627c8f9eee1fee1",
+    "G04-D-raw.json": "c34ccb0cad92295ac77879c551918e421fcd78c3fd1f5b42c05271c82f1ef11f",
+    "G04-E-raw.json": "b77aa4266ce292eda39607148064cf25f12a2d1ab64329ca2845fba607674c36"
+  }
+}

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/outputs/
+/workspaces/
+*.pending.npz
+*.log
+# Other batches must be reviewed before publication.
+G04-*-raw.json
+G04-*-by-*.json
+!/data/handwriting/raw/G04-A-raw.json
+!/data/handwriting/raw/G04-B-raw.json
+!/data/handwriting/raw/G04-C-raw.json
+!/data/handwriting/raw/G04-D-raw.json
+!/data/handwriting/raw/G04-E-raw.json
+!/data/handwriting/reviewed/G04-A-by-B.json
+!/data/handwriting/reviewed/G04-B-by-C.json
+!/data/handwriting/reviewed/G04-C-by-D.json
+!/data/handwriting/reviewed/G04-D-by-E.json
+!/data/handwriting/reviewed/G04-E-by-A.json
