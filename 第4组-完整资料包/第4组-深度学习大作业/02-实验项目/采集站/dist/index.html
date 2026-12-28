@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f5"><meta name="referrer" content="no-referrer">
+<title>一笔之差 · 手写数学符号采集与复核</title>
+<style>
+:root{--ink:#152c2d;--muted:#526866;--teal:#006e5d;--line:#d7e2df;--pale:#e7f5ee;--blue:#204cb3;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:#f4f6f5}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,.file{background:white;border:1px solid var(--line);cursor:pointer;font-weight:600;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 15px;border-radius:12px;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.44;cursor:default}button:active:not(:disabled),.file:active{transform:scale(.978)}button:focus-visible,.file:focus-within,textarea:focus-visible{outline:3px solid #6ca4ff;outline-offset:2px}
+@media(hover:hover){button:not(:disabled):hover,.file:hover{border-color:var(--teal);box-shadow:0 3px 10px #003c3412}}
+button svg,.file svg{flex:none}button.primary,.file.primary{background:var(--teal);color:white;border-color:var(--teal)}.quiet{border:0;background:transparent;color:var(--muted);padding:7px 10px;font-size:.9375rem}.mint{background:#daf1e6;color:#005c4c;border-color:#c3e5d6}
+[hidden]{display:none!important}.wrap{width:min(960px,calc(100% - 48px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.row,header .wrap,.brand,.actions,.top{display:flex;align-items:center;gap:10px}header .wrap,.top{justify-content:space-between}header .wrap{height:76px}.brand{font-weight:800;font-size:1.25rem;letter-spacing:.04em}.brand small{font-weight:500;color:var(--muted);border-left:1px solid var(--line);padding-left:14px;margin-left:5px;letter-spacing:0;font-size:.875rem}
+main{padding:27px 0 24px}.top{margin-bottom:18px}nav{display:flex;border:1px solid #dbe3df;background:#e8eeeb;padding:4px;border-radius:14px;gap:3px}nav button{color:var(--muted);background:transparent;border:0;min-height:39px;padding:8px 20px;border-radius:10px;font-size:.94rem}
+nav .active{background:white;color:#005f50;box-shadow:0 2px 5px #20353112}#identity{font-size:.94rem}.card{border-radius:22px;background:white;border:1px solid #dfe7e4;box-shadow:0 6px 22px #23483d05;padding:25px}
+.grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(318px,1fr);gap:18px;align-items:start}.panel{display:grid;gap:16px}
+.prompt{display:flex;gap:17px;align-items:center;margin-bottom:19px}.target{width:86px;height:86px;border-radius:17px;display:grid;place-items:center;background:var(--pale);color:var(--teal);flex:none}.sym{display:block;width:1em;height:1em;overflow:visible}.target .sym{width:66px;height:66px}
+h1{font-size:1.42rem;line-height:1.32;letter-spacing:.015em}h2{font-size:1.1rem}.caption{color:var(--muted);font-size:.9rem;margin-top:5px}#hint{font-size:.875rem}.label{color:var(--teal);font-size:.8125rem;font-weight:650;letter-spacing:.025em;margin-bottom:3px}
+.surface{position:relative;margin:auto;isolation:isolate;width:min(100%,46vh,406px);aspect-ratio:1;border:1px solid #bcd3ca;border-radius:17px;background-image:radial-gradient(#d4e3dd 1px,transparent 1px);background-position:center;background-size:6.25% 6.25%;background-color:#fcfefd;overflow:hidden}
+.surface:before,.surface:after{content:"";position:absolute;pointer-events:none}.surface:before{top:50%;width:100%;border-top:1px dashed #bfd5cd}.surface:after{left:50%;top:0;height:100%;border-left:1px dashed #bfd5cd}
+canvas{position:absolute;z-index:2;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ghost{position:absolute;z-index:1;top:60%;left:50%;transform:translateX(-50%);padding:4px 10px;color:#6b8279;background:#fcfefd;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.92rem;pointer-events:none}.corners{position:absolute;inset:6%;width:88%;height:88%;color:#81b09d}
+.actions{margin:20px auto 0;width:min(100%,460px)}.actions button{flex:1;min-height:48px;padding-inline:6px}.actions .primary{flex:2}.between{justify-content:space-between}.num{font:700 1.65rem/1.2 ui-monospace,Consolas,monospace;color:var(--teal)}.num small{font-size:1rem;font-weight:500;color:var(--muted)}
+.track{height:7px;border-radius:8px;background:#eaf0ed;overflow:hidden;margin:13px 0 20px}.track div{height:100%;border-radius:8px;background:#0b876f;transition:width .2s}
+.bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:9px 0 17px}.chip{padding:4px;min-height:53px;position:relative;background:#f8faf9;color:#46605c;border-radius:10px}.chip .sym{width:32px;height:32px}.chip.done{color:var(--teal);background:#e7f6ee;border-color:#c2e5d8}.chip.bad{background:#fff0e5;color:#8c4007}.chip.done:after{content:"✓";font-size:.72rem;position:absolute;top:0px;right:4px}.chip.current,.chosen{color:var(--teal);border:2px solid var(--teal);background:#f1f9f4;box-shadow:0 0 0 2px #01715d12}
+.round{font-size:.84rem;color:var(--muted)}.wide{width:100%}.small{font-size:.84rem;color:var(--muted)}.station{background:#e3f1ea;border-radius:18px;padding:19px 21px;color:#215143}.station h2{font-size:1rem;margin-bottom:6px}.station p{font-size:.90625rem;line-height:1.65}.station button{color:#005e50;padding:0;min-height:32px}.station .row{gap:17px;flex-wrap:wrap}
+footer{padding:20px 0 0;text-align:center;font-size:.82rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+dialog{width:min(450px,calc(100% - 24px));border:none;border-radius:22px;padding:24px;color:var(--ink);box-shadow:0 20px 100px #082c3030;max-height:90dvh}dialog::backdrop{background:#0e252663;backdrop-filter:blur(3px)}
+dialog p{margin:10px 0}dialog h2{font-size:1.19rem}dialog .actions{flex-wrap:wrap}.ids{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 8px}.ids button{min-height:54px}
+.toast{position:fixed;z-index:8;bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;background:#183737;color:white;font-size:.94rem;padding:10px 18px;border-radius:14px;box-shadow:0 2px 20px #07272233;pointer-events:none}.warning,.error{font-size:.92rem;color:#943708}.warning{background:#fff4e6;border-radius:12px;padding:12px;margin-bottom:12px}
+textarea{width:100%;min-height:110px;border-radius:10px;padding:10px;border:1px solid #bfceca;font-size:16px}#review .card{max-width:660px;margin:auto}.box{padding:27px 20px;border:1px dashed #a3c7bd;background:#f7fbf9;border-radius:14px;margin:18px 0;text-align:center}.box>svg{display:block;margin:0 auto 11px;color:var(--teal)}#review .surface{width:min(78%,32vh,270px);background-image:none;background:white;margin:15px auto}#review .surface:after,#review .surface:before{display:none}.choices .chip{min-height:61px}.loose{margin:14px 0}.flex{flex:1}.line{border-top:1px solid var(--line);margin:15px 0}.compact{font-weight:600;font-size:.87rem}.right{margin-left:auto}.center{text-align:center}.light{font-weight:400}.pairrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.pairrow .sym{width:33px;height:33px}.pairrow span{display:flex;justify-content:center;background:#f1f6f4;color:var(--teal);border-radius:8px;padding:6px 0}#preview{cursor:default;touch-action:pan-y}
+@media(max-width:780px){
+.wrap{width:min(540px,calc(100% - 26px))}header .wrap{height:58px}.brand{font-size:1.09rem;gap:8px}.brand small{font-size:.8rem;padding-left:8px;margin-left:0}.brand>svg{width:32px}main{padding:14px 0 calc(18px + env(safe-area-inset-bottom))}.grid{grid-template-columns:1fr;gap:13px}.panel{gap:13px}.top{gap:5px;margin-bottom:13px}.card{padding:16px;border-radius:18px}
+nav{gap:0;padding:3px}nav button{min-height:35px;padding:6px 13px;font-size:.89rem}#identity{padding:7px 10px;min-height:42px;font-size:.88rem}.target{width:66px;height:66px;border-radius:14px}.target .sym{width:50px;height:50px}.prompt{gap:13px;margin-bottom:14px}h1{font-size:1.22rem}.label{font-size:.79rem}.caption,#hint{font-size:.84375rem;margin-top:3px}.surface{width:min(100%,44svh,374px)}.actions{gap:7px;margin-top:14px}.actions button{gap:5px;min-height:47px;font-size:.95rem}.num{font-size:1.3rem}.track{height:6px;margin:10px 0 14px}.chip{min-height:44px}.bank{gap:7px;margin:6px 0 12px}.chip .sym{width:29px;height:29px}.panel .card{padding:17px}.station{padding:15px 17px}header .quiet{padding-right:0}.box{padding:21px 8px}footer{padding-top:14px}}
+@media(max-width:410px){nav svg,#identity svg:first-child,.brand small{display:none}.actions button{font-size:.93rem}.actions .primary{flex:1.85}.actions .primary svg{display:none}.actions{gap:6px}.card{padding:14px}.label{letter-spacing:0}}
+@media(max-width:350px){nav button,#identity{padding:6px 8px}.actions svg{display:none}#hint{font-size:.8rem}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" width="39" height="39" fill="none" aria-hidden="true"><rect x="0" y="0" width="40" height="40" rx="12" fill="#006e5d"/><g stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M26 11H19a9 9 0 0 0 0 18h7M10 20h15" stroke="white"/><path d="M27 7 15 33" stroke="#b9ff9e"/></g></svg>一笔之差<small>MiniDL 第四组</small></div><button class="quiet" data-do="help" id="help">使用帮助</button></div></header>
+<main class="wrap">
+<div class="top"><nav aria-label="任务"><button id="writer" class="active" data-do="write">书写采集</button><button id="checker" data-do="review">同伴复核</button></nav><button id="identity" data-do="who"></button></div>
+<div id="warning" class="warning" hidden>当前浏览器未开启本地存储。离开前请先导出，关闭页面可能丢失进度。</div>
+<noscript>请在支持 JavaScript 的系统浏览器中打开此页，聊天软件的文件预览可能无法书写。</noscript>
+<section id="work" class="grid">
+<div class="card">
+<div class="prompt"><div class="target" id="symbol"></div><div><div id="phase" class="label"></div><h1 id="name"></h1><p class="caption" id="hint"></p></div></div>
+<div class="surface"><svg class="corners" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M0 14V0H14M186 0H200V14M0 186V200H14M186 200H200V186"/></svg><div class="ghost" id="ghost"></div><canvas id="pad" width="600" height="600" aria-label="在此处书写一个符号"></canvas></div>
+<div class="actions"><button id="undo" data-do="undo">撤销</button><button id="clear" data-do="clear">重写</button><button id="save" class="primary" data-do="save">保存并继续</button></div>
+</div>
+<div class="panel"><div class="card"><div class="row between"><h2>采集进度</h2><span class="num" id="total"></span></div><div class="track"><div id="meter"></div></div><div id="bank"></div>
+<button class="wide mint" id="out" data-do="export"></button></div>
+<div class="station"><h2 id="tipsTitle">每个符号请写两次</h2><p id="tips"></p><div class="row"><button data-do="import" class="quiet">导入已有记录</button><button data-do="reset" class="quiet">清除本机记录</button></div></div></div>
+</section>
+<section hidden id="review"></section>
+<footer id="privacy"></footer>
+</main>
+<div hidden class="toast" role="status" id="toast"></div>
+<dialog id="dialog"></dialog><input id="file" type="file" hidden>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const symbols=[
+ ['in','∈','属于','开口朝右，中间有一横。','M47 12H29a20 20 0 0 0 0 40h18M9 32H45'],
+ ['notin','∉','不属于','在“属于”上加一条斜线。','M47 12H29a20 20 0 0 0 0 40h18M9 32H45M44 5 17 59'],
+ ['subset','⊂','子集','开口朝右，底部没有附加横线。','M51 13H30a19 19 0 0 0 0 38h21'],
+ ['subseteq','⊆','子集或相等','开口朝右，底部另加一横。','M51 9H29a17 17 0 0 0 0 34h22M11 54H51'],
+ ['supset','⊃','超集','开口朝左，底部没有附加横线。','M12 13H33a19 19 0 0 1 0 38H12'],
+ ['supseteq','⊇','超集或相等','开口朝左，底部另加一横。','M12 9H34a17 17 0 0 1 0 34H12M12 54H52'],
+ ['exists','∃','存在','像反写的 E，竖线在右侧。','M14 10H47V54H14M18 32H47'],
+ ['nexists','∄','不存在','在“存在”上加一条斜线。','M14 10H47V54H14M18 32H47M44 4 19 60']
+];
+const sym=i=>'<svg class="sym" viewBox="0 0 64 64" role="img" aria-label="'+symbols[i][2]+'"><path fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" d="'+symbols[i][4]+'"/></svg>';
+const icons={help:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2M12 17h.01',pen:'M4 20l4.6-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20M14 6l4 4',check:'M4 12l5 5 11-11',review:'M15 15l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M7.5 10.5l2 2 4-4',person:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2a8 5 0 0 1 16 0v2',chev:'M6 9l6 6 6-6',undo:'M4 10l5-5M4 10l5 5M4 10h11a5 5 0 0 1 0 10h-4',clear:'M3 8l1-5M3 8l5-1M3 8a9 9 0 1 1 0 8',out:'M12 3v11m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4',lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 15v2',close:'M6 6l12 12M18 6 6 18',file:'M5 3h9l5 5v13H5zM14 3v6h5M9 14h6M9 17h3'};
+const ic=(n,z=18)=>'<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[n]+'"/></svg>';
+for(const [id,k] of Object.entries({help:'help',writer:'pen',checker:'review',undo:'undo',clear:'clear'}))$(id).insertAdjacentHTML('afterbegin',ic(k));
+$('privacy').innerHTML=ic('lock',15)+'笔迹仅保存在本机，导出后由你自行分享';
+$('ghost').innerHTML=ic('pen',18)+'在方格内书写';
+
+const ABC='ABCDE', VERSION='inkmath-04/v1',NS='g04ink1.', ORDER=[0,1,2,3,4,5,6,7,5,2,7,0,3,6,1,4];
+const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,11);
+const now=()=>new Date().toISOString();
+const mem={};
+function put(k,v){mem[k]=v;try{if(v==null)localStorage.removeItem(NS+k);else localStorage.setItem(NS+k,JSON.stringify(v))}catch{$('warning').hidden=false}}
+function get(k){if(k in mem)return mem[k];try{return JSON.parse(localStorage.getItem(NS+k)||'null')}catch{$('warning').hidden=false;return null}}
+put('test',true);
+const isID=x=>typeof x==='string'&&/^[A-E]$/.test(x);
+const recipient=x=>ABC[(ABC.indexOf(x)+1)%5];
+function blank(){return {at:0,samples:Array(16).fill(null),draft:null,session:uid()}}
+let who=get('id'),mode=get('mode')==='review'?'review':'write',state=who&&get('w'+who)||blank(),rev=who&&get('r'+who),active=null,waitForId=null,transfer=false;
+let stroke=[],clock;
+function notice(m){$('toast').hidden=false;$('toast').textContent=m;clearTimeout(clock);clock=setTimeout(()=>$('toast').hidden=true,2900)}
+const btn=(id,text,cls='')=>'<button class="'+cls+'" data-do="'+id+'">'+text+'</button>';
+function panel(title,body){$('dialog').innerHTML='<div class="row between"><h2>'+title+'</h2><button class="quiet" data-do="close" aria-label="关闭">'+ic('close',21)+'</button></div>'+body+'<div id="err" class="error" role="alert"></div>';if(!$('dialog').open)$('dialog').showModal()}
+const close=()=>$('dialog').close();
+function fail(m){if($('dialog').open)$('err').textContent=m;else notice(m)}
+function choose(after=null){
+ waitForId=after;
+ panel('选择自己的编号','<p>请使用组内分配的编号。采集和复核都选自己，切换编号会分别保留进度。</p><div class="ids">'+[...ABC].map(n=>btn('id'+n,n,n===who?'chosen':'')).join('')+'</div><p class="small">只用 A 到 E 区分参与者，无需填写姓名或学号。</p>')
+}
+function persist(){if(who){put('w'+who,state);put('r'+who,rev)}}
+function draw(id,lines){
+ const c=$(id),g=c.getContext('2d'),s=c.width/1000;
+ g.clearRect(0,0,c.width,c.height);g.strokeStyle='#132929';g.lineWidth=37*s;g.lineCap='round';g.lineJoin='round';
+ for(const line of lines){g.beginPath();g.moveTo(line[0][0]*s,line[0][1]*s);for(let i=1;i<line.length;i++)g.lineTo(line[i][0]*s,line[i][1]*s);if(line.length===1)g.lineTo(line[0][0]*s+.01,line[0][1]*s+.01);g.stroke()}
+}
+function valid(lines,minimum=165){
+ if(!Array.isArray(lines)||lines.length>30||!lines.length)return false;
+ let total=0;
+ for(const l of lines){if(!Array.isArray(l)||!l.length||l.length>6000)return false;
+ for(let j=0;j<l.length;j++){const q=l[j];if(!Array.isArray(q)||q.length!==2||!q.every(v=>Number.isInteger(v)&&v>=0&&v<=1000))return false;
+ if(j)total+=Math.hypot(q[0]-l[j-1][0],q[1]-l[j-1][1])}}
+ return total>=minimum
+}
+const count=()=>state.samples.filter(Boolean).length;
+function pen(){draw('pad',stroke);$('ghost').hidden=stroke.length>0;$('undo').disabled=$('clear').disabled=!stroke.length;$('save').disabled=!stroke.length}
+function change(){state.draft=stroke;persist();pen();buttonState()}
+function buttonState(){
+ const n=count(),edited=state.draft!==null;
+ $('save').innerHTML=ic('check')+((n===15&&!state.samples[state.at])||n===16?'保存并导出':'保存并继续');
+ $('out').innerHTML=ic('out')+(n===16&&!edited?'导出采集文件':'导出进度备份');
+ $('out').disabled=n===0&&!stroke.length;$('out').className='wide '+(n===16&&!edited?'primary':'mint')
+}
+function refresh(){
+ $('identity').className=who?'':'mint';$('identity').innerHTML=ic('person',17)+(who?'我的编号 '+who:'选择编号')+ic('chev',15);
+ for(const [a,b] of [['writer','write'],['checker','review']]){$(a).classList.toggle('active',mode===b);$(a).setAttribute('aria-pressed',mode===b)}
+ $('work').hidden=mode!=='write';$('review').hidden=mode==='write';
+ if(mode==='review'){renderReview();return}
+ const i=state.at,k=ORDER[i],n=count();
+ stroke=state.draft??structured(state.samples[i]?.strokes||[]);
+ $('symbol').innerHTML=sym(k);$('name').textContent=symbols[k][2];
+ $('phase').textContent='第 '+(1+Math.floor(i/8))+' 轮　'+(i%8+1)+' / 8'+(state.samples[i]?'　已保存':'');
+ $('hint').textContent=who?symbols[k][3]:'先选择右上角的组员编号。';$('total').innerHTML=n+'<small> / 16</small>';$('meter').style.width=n*6.25+'%';
+ $('bank').innerHTML=[0,1].map(r=>'<div class="round">第'+(r?'二':'一')+'轮</div><div class="bank">'+ORDER.slice(r*8,r*8+8).map((c,j)=>{
+ const a=j+r*8;return '<button data-do="slot'+a+'" class="chip '+(state.samples[a]?'done ':'')+(a===i?'current':'')+'" aria-label="第'+(a+1)+'格 '+symbols[c][2]+(state.samples[a]?' 已保存':'')+'">'+sym(c)+'</button>'}).join('')+'</div>').join('');
+ $('tipsTitle').textContent=n===16?'采集完成':'每个符号请写两次';
+ $('tips').textContent=n===16?'导出完整文件，交给'+recipient(who)+' 复核。修改某格后请重新保存、导出并送审。':'照左侧示例自然书写，保持横线、斜线清楚。点进度格可以查看或重写。两轮完成后再送审。';
+ pen();buttonState()
+}
+const structured=x=>JSON.parse(JSON.stringify(x));
+const pad=$('pad');
+function add(e){
+ const rect=pad.getBoundingClientRect(),quant=(n,d)=>Math.max(0,Math.min(1000,Math.round(1000*n/d)));
+ const q=[quant(e.clientX-rect.left,rect.width),quant(e.clientY-rect.top,rect.height)],l=stroke[stroke.length-1],p=l[l.length-1];
+ if(l.length<6000&&(!p||Math.hypot(p[0]-q[0],p[1]-q[1])>=3))l.push(q)
+}
+pad.onpointerdown=e=>{
+ if(active!==null||e.button!==0)return;
+ if(!who){choose();return}
+ if(stroke.length>=30){notice('笔画较多，请清空后重写');return}
+ active=e.pointerId;pad.setPointerCapture(active);stroke.push([]);add(e);pen()
+};
+pad.onpointermove=e=>{if(active===e.pointerId){add(e);draw('pad',stroke)}};
+function finishStroke(e){if(active===e.pointerId){if(e.type==='pointerup')add(e);active=null;change()}}
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=finishStroke;
+pad.oncontextmenu=e=>e.preventDefault();
+pad.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+pad.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+for(const id of ['save','clear','undo']){
+ let start=null;
+ $(id).addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ $(id).addEventListener('touchend',e=>{
+  const t=e.changedTouches[0],p=start;start=null;
+  if(e.cancelable&&p&&t&&Math.hypot(t.clientX-p.clientX,t.clientY-p.clientY)<10){
+   e.preventDefault();$(id).click()
+  }
+ },{passive:false})
+}
+function go(j){state.at=j;state.draft=null;persist();refresh();window.scrollTo(0,0)}
+function saveSample(){
+ if(!who)return choose();
+ if(!valid(stroke))return notice('请写完一个完整符号后再保存');
+ const i=state.at;
+ if(!state.samples[i]||state.draft!==null){
+  state.session=uid();state.samples[i]={slot:i,expected:symbols[ORDER[i]][0],strokes:structured(stroke),time:now()}
+ }
+ let t=state.samples.findIndex((v,j)=>!v&&j>i);if(t<0)t=state.samples.indexOf(null);
+ go(t<0?i:t);
+ if(t<0)exportData();else notice('已保存 '+count()+' / 16')
+}
+function dataOf(){
+ const complete=count()===16&&state.draft===null;
+ return {schema:VERSION,kind:complete?'raw':'draft',writer:who,session:state.session,saved:now(),samples:state.samples,...(complete?{}:{at:state.at,draft:state.draft})}
+}
+function exportData(){
+ if(!who)return choose();
+ const check=mode==='review';
+ let obj;
+ if(check){if(!rev||rev.labels.some(l=>l===null))return notice('请先完成全部复核');
+  obj={...rev.source,kind:'reviewed',reviewer:who,labels:rev.labels,reviewed:now()}
+ }else obj=dataOf();
+ const name='G04-'+obj.writer+'-'+(check?'by-'+who:obj.kind)+'.json';
+ const raw=JSON.stringify(obj);
+ const file=new File([raw],name,{type:'application/json'});
+ let share=false;try{share=!!navigator.canShare?.({files:[file]})}catch{}
+ const note=check?'请将此文件发给组长。原笔迹和你的复核标注都已包含。':obj.kind==='draft'?'此备份含未完成的记录。可在采集页导入续写，请勿当作完整采集送审。':'请把此文件发给 '+recipient(who)+' 复核。复核人使用自己的编号，切换至「同伴复核」导入。';
+ panel(check?'导出复核结果':obj.kind==='raw'?'16 个符号已保存':'保存进度备份','<p>'+note+'</p><p class="compact">'+name+'</p>'+btn('dl',ic('out')+'下载 JSON 文件','primary wide')+(share?btn('share','系统分享文件','wide loose'):'')+'<p class="small">下载不可用时，复制数据并以文本文件转发，或让对方粘贴导入。</p>'+btn('copy','复制数据','wide')+'<textarea id="fallback" hidden readonly aria-label="可供复制的数据"></textarea>');
+ transfer={file,raw}
+}
+function loadFile(text){
+ try{
+ if(text.length>5000000)throw Error();
+ const obj=JSON.parse(text.trim());
+ if(obj.schema!==VERSION||!isID(obj.writer)||!['raw','draft','reviewed'].includes(obj.kind)||typeof obj.session!=='string'||!/^[a-z0-9-]{5,40}$/.test(obj.session)||!Array.isArray(obj.samples)||obj.samples.length!==16)throw Error();
+ obj.samples.forEach((s,j)=>{if(s===null&&obj.kind==='draft')return;if(!s||s.slot!==j||s.expected!==symbols[ORDER[j]][0]||!valid(s.strokes)||!Number.isFinite(Date.parse(s.time)))throw Error()});
+ if(mode==='review'){
+  if(obj.kind!=='raw')return fail('请导入完整的 raw 采集文件，备份和已复核文件不能用于盲审。');
+  if(obj.writer===who)return fail('不能复核自己的笔迹。请检查右上角编号。');
+  if(rev&&obj.session===rev.source.session){close();refresh();return}
+  const order=ORDER.map((_,i)=>i);
+  for(let j=15;j>0;j--){let a=Math.floor(Math.random()*(j+1));[order[a],order[j]]=[order[j],order[a]]}
+  if(rev&&!confirm('导入新文件将替换之前的复核进度。请确认已导出需要保留的结果。'))return;
+  rev={order,at:0,labels:Array(16).fill(null),source:obj}
+ }else{
+  if(obj.writer!==who||obj.kind==='reviewed')return fail('请先选择与文件相同的书写编号，并导入自己的 raw 或 draft 文件。');
+  if(obj.kind==='draft'&&(!Number.isInteger(obj.at)||obj.at<0||obj.at>15||(obj.draft!==null&&(!Array.isArray(obj.draft)||obj.draft.length&&!valid(obj.draft,0)))))throw Error();
+  if((count()||stroke.length)&&!confirm('导入会覆盖当前编号的书写进度，确认继续？'))return;
+  state={samples:obj.samples,session:obj.session,at:obj.kind==='raw'?0:obj.at,draft:obj.kind==='raw'?null:obj.draft}
+ }
+ persist();close();refresh();notice('导入成功')
+ }catch{fail('数据不完整或格式错误。请使用本页导出的 JSON 原文件。')}
+}
+function importBox(){
+ if(!who)return choose(importBox);
+ const c=mode==='review';
+ panel(c?'导入同伴的采集文件':'恢复自己的采集记录','<p>'+(c?'当前复核人 '+who+'。请选同伴发来的 raw 文件。':'当前编号 '+who+'。可以恢复完整采集或导出的备份。')+'</p>'+btn('filepick','选择文件','primary wide')+'<p class="small">也可以粘贴导出的完整数据。</p><textarea id="paste" placeholder="在这里粘贴 JSON" aria-label="粘贴数据"></textarea>'+btn('readpaste','导入粘贴内容','wide'))
+}
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>5000000)return fail('文件过大，请确认选择的是采集文件');loadFile(await f.text())}catch{fail('无法读取文件，请重试')}finally{e.target.value=''}};
+
+function renderReview(){
+ const r=$('review');
+ if(!rev||!who){r.innerHTML='<div class="card"><h1>为同伴核对 16 份笔迹</h1><p class="caption">先选自己的编号，再导入上一位组员的采集文件。系统会打乱顺序并隐藏原标签。</p><div class="box">'+ic('file',40)+'<p>选择 G04 开头的 raw.json 文件</p>'+btn('import','导入采集文件','primary loose')+'</div><p class="small">逐张判断图中的符号。拿不准时选「无法辨认」，请勿根据序号猜测。完成后导出复核文件交给组长。</p></div>';return}
+ const i=rev.at,n=rev.labels.filter(l=>l!==null).length,k=rev.order[i],end=i===16;
+ if(end){
+ const unsure=rev.labels.filter(l=>l==='unclear').length,mismatch=rev.labels.filter((l,a)=>l!=='unclear'&&l!==rev.source.samples[a].expected).length;
+ r.innerHTML='<div class="card"><div class="label">书写者 '+rev.source.writer+'　复核人 '+who+'</div><h1>已复核 16 份笔迹</h1><p class="loose">一致 '+(16-unsure-mismatch)+' 份，标签不同 '+mismatch+' 份，无法辨认 '+unsure+' 份。</p><p>请保留你的真实判断。标签不同或无法辨认的样本将单独标记，不会自动用于测试。</p><div class="actions">'+btn('export','导出复核结果','primary')+btn('import','导入下一份')+'</div>'+btn('dropRev','清除本机复核记录','quiet wide loose')+'</div>';return
+ }
+ r.innerHTML='<div class="card"><div class="row between"><div class="label">书写者 '+rev.source.writer+'　复核人 '+who+'</div><span class="small">第 '+(i+1)+' / 16 份</span></div><div class="track"><div style="width:'+(6.25*n)+'%"></div></div><h1>你看到了哪个符号？</h1><p class="caption">点选图中的符号即可记录。看不清请标记「无法辨认」。</p><div class="surface"><canvas id="preview" width="480" height="480" aria-label="待复核的手写样本"></canvas></div><div class="bank choices">'+symbols.map((s,j)=>'<button aria-label="'+s[2]+'" class="chip '+(rev.labels[k]===s[0]?'chosen':'')+'" data-do="label'+j+'">'+sym(j)+'</button>').join('')+'</div><div class="row between">'+(i?btn('back','上一份','quiet'):'<span></span>')+btn('unclear','无法辨认',rev.labels[k]==='unclear'?'chosen':'')+btn('import','换文件','quiet')+'</div></div>';
+ draw('preview',rev.source.samples[k].strokes)
+}
+let lastLabel=0;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-do]');if(!b||b.disabled||active!==null)return;
+ const a=b.dataset.do;
+ if(a==='close'){close();return}
+ if(a==='who'){choose();return}
+ if(/^id[A-E]$/.test(a)){
+  who=a[2];put('id',who);state=get('w'+who)||blank();rev=get('r'+who);close();refresh();if(waitForId)waitForId();return
+ }
+ if(['write','review'].includes(a)){mode=a;put('mode',mode);refresh();return}
+ if(a==='undo'){stroke.pop();change();return}
+ if(a==='clear'){stroke=[];change();return}
+ if(a==='save'){saveSample();return}
+ if(a.startsWith('slot')){
+  if(!who)return choose();
+  const j=+a.slice(4);if(j===state.at)return;
+  if(state.draft!==null&&!confirm('当前格的改动还未保存，放弃改动并切换？'))return;
+  go(j);return
+ }
+ if(a==='help'){panel('书写与复核','<p>① 选自己的编号，按示例在格子里自然书写。每格只写一个符号，点「保存并继续」。</p><div class="pairrow">'+[0,2,4,6].map(i=>'<span>'+sym(i)+sym(i+1)+'</span>').join('')+'</div><p>② 共两轮，每轮 8 格。全部完成后导出 raw 文件，按 A 给 B、B 给 C、C 给 D、D 给 E、E 给 A 的顺序交换。</p><p>③ 收到同伴文件，切换「同伴复核」，仍选自己。对每幅图独立判断，导出 by 文件发给组长。</p><p class="small">笔迹仅保存在当前浏览器。换设备前请导出；聊天软件不支持下载时，请用系统浏览器打开链接或复制数据。</p>'+btn('close','知道了','wide primary'));return}
+ if(a==='dropRev'){if(confirm('确认复核结果已经导出，并清除当前编号在本机的复核记录？')){rev=null;persist();refresh()}return}
+ if(a==='reset'){if(who&&confirm('仅清除编号 '+who+' 在本机的书写记录，复核记录会保留。已导出需要的文件吗？')){state=blank();persist();refresh()}return}
+ if(a==='export'){exportData();return}
+ if(a==='dl'){
+  const link=document.createElement('a'),url=URL.createObjectURL(transfer.file);
+  link.download=transfer.file.name;link.href=url;link.target='_blank';link.rel='noopener';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  $('err').textContent='请在下载列表或「文件」中检查保存结果。';$('err').style.color='#006e5d';return
+ }
+ if(a==='share'){try{await navigator.share({files:[transfer.file]})}catch(ex){if(ex.name!=='AbortError')fail('当前浏览器无法分享，请改用下载或复制。')}return}
+ if(a==='copy'){
+  try{await navigator.clipboard.writeText(transfer.raw);b.textContent='已复制完整数据'}catch{const t=$('fallback');t.value=transfer.raw;t.hidden=false;t.focus();t.select();b.textContent='请长按全选后复制'}return
+ }
+ if(a==='import'){importBox();return}
+ if(a==='filepick'){$('file').click();return}
+ if(a==='readpaste'){loadFile($('paste').value);return}
+ if(a==='back'&&rev.at>0){rev.at--;persist();renderReview();return}
+ if(a.startsWith('label')||a==='unclear'){
+  if(Date.now()-lastLabel<250)return;
+  lastLabel=Date.now();rev.labels[rev.order[rev.at]]=a==='unclear'?'unclear':symbols[+a.slice(5)][0];
+  rev.at++;persist();renderReview();return
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
+refresh();
+</script></body></html>

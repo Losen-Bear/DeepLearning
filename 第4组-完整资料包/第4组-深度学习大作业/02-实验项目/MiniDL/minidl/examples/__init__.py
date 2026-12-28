@@ -1,0 +1,1 @@
+"""Offline CPU practice examples."""

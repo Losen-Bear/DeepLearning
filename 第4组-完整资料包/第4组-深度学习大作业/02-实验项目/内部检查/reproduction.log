@@ -1,0 +1,18 @@
+check_math.py 0 权重有梯度（行、列） (True, True)
+E6 投影权重有梯度（行、列） (True, True)
+C1 投影权重有梯度（行、列） (False, False)
+7 个模型的前后向检查通过。增强仅在训练批次处理。
+
+prepare.py 0  158, 41, 40, 140, 31]}, "totals": {"train": 6867, "val": 764, "test": 848}, "removed": [], "seed": 20261226}
+
+audit.py 0 5 OK
+E6 OK
+C1 OK
+Public data, saved weights, per-image predictions and scores verified: 8479 images, 21 runs.
+
+evaluate.py 0 0.95906 [824, 825, 826]
+E6 0.98818 0.97602 0.96377 [828, 825, 830]
+C1 0.98973 0.97563 0.96440 [829, 825, 828]
+
+figures.py 0 
+Unpacked standalone technical review kit: raw archive to scores and charts verified. No inbox or simulated strokes in either kit.

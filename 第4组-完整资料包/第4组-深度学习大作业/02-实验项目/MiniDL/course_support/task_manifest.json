@@ -1,0 +1,1016 @@
+{
+  "G01": {
+    "title": "Tensor 与数据所有权",
+    "files": [
+      "minidl/components/g01_tensor/ownership.py",
+      "minidl/components/g01_tensor/tensor.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g01_tensor"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g01_tensor/ownership.py",
+        "symbol": "clone_tensor"
+      },
+      {
+        "file": "minidl/components/g01_tensor/ownership.py",
+        "symbol": "detach_tensor"
+      },
+      {
+        "file": "minidl/components/g01_tensor/ownership.py",
+        "symbol": "astype_tensor"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__init__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.shape"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.ndim"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.dtype"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.zero_grad"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.backward"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.item"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.numpy"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__len__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__repr__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__add__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__sub__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__rsub__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__mul__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__truediv__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__rtruediv__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__neg__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__matmul__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.__getitem__"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.reshape"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.transpose"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.T"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.sum"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.mean"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.detach"
+      },
+      {
+        "file": "minidl/components/g01_tensor/tensor.py",
+        "symbol": "Tensor.clone"
+      }
+    ]
+  },
+  "G02": {
+    "title": "基础运算与广播",
+    "files": [
+      "minidl/components/g02_arithmetic/arithmetic.py",
+      "minidl/components/g02_arithmetic/power.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g02_arithmetic"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g02_arithmetic/arithmetic.py",
+        "symbol": "sum_to_shape"
+      },
+      {
+        "file": "minidl/components/g02_arithmetic/arithmetic.py",
+        "symbol": "BinaryOp.__init__"
+      },
+      {
+        "file": "minidl/components/g02_arithmetic/arithmetic.py",
+        "symbol": "BinaryOp.forward"
+      },
+      {
+        "file": "minidl/components/g02_arithmetic/arithmetic.py",
+        "symbol": "BinaryOp.backward"
+      },
+      {
+        "file": "minidl/components/g02_arithmetic/power.py",
+        "symbol": "Power.forward"
+      },
+      {
+        "file": "minidl/components/g02_arithmetic/power.py",
+        "symbol": "Power.backward"
+      }
+    ]
+  },
+  "G03": {
+    "title": "自动求导",
+    "files": [
+      "minidl/components/g03_autograd/engine.py",
+      "minidl/components/g03_autograd/inspection.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g03_autograd"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g03_autograd/engine.py",
+        "symbol": "apply"
+      },
+      {
+        "file": "minidl/components/g03_autograd/engine.py",
+        "symbol": "_reverse_order"
+      },
+      {
+        "file": "minidl/components/g03_autograd/engine.py",
+        "symbol": "backward"
+      },
+      {
+        "file": "minidl/components/g03_autograd/inspection.py",
+        "symbol": "graph_summary"
+      }
+    ]
+  },
+  "G04": {
+    "title": "矩阵与形状操作",
+    "files": [
+      "minidl/components/g04_matrix/indexing.py",
+      "minidl/components/g04_matrix/linear_algebra.py",
+      "minidl/components/g04_matrix/shape_ops.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g04_matrix"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g04_matrix/indexing.py",
+        "symbol": "Gather.forward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/indexing.py",
+        "symbol": "Gather.backward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/linear_algebra.py",
+        "symbol": "Matmul2d.forward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/linear_algebra.py",
+        "symbol": "Matmul2d.backward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/linear_algebra.py",
+        "symbol": "Reduction.__init__"
+      },
+      {
+        "file": "minidl/components/g04_matrix/linear_algebra.py",
+        "symbol": "Reduction.forward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/linear_algebra.py",
+        "symbol": "Reduction.backward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Reshape.forward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Reshape.backward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Transpose.forward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Transpose.backward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "SliceTime.forward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "SliceTime.backward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Join.__init__"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Join.forward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Join.backward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Split.forward"
+      },
+      {
+        "file": "minidl/components/g04_matrix/shape_ops.py",
+        "symbol": "Split.backward"
+      }
+    ]
+  },
+  "G05": {
+    "title": "模型容器与全连接层",
+    "files": [
+      "minidl/components/g05_modules/containers.py",
+      "minidl/components/g05_modules/linear.py",
+      "minidl/components/g05_modules/module.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g05_modules"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g05_modules/containers.py",
+        "symbol": "Sequential.__init__"
+      },
+      {
+        "file": "minidl/components/g05_modules/containers.py",
+        "symbol": "Sequential.forward"
+      },
+      {
+        "file": "minidl/components/g05_modules/containers.py",
+        "symbol": "Sequential.__len__"
+      },
+      {
+        "file": "minidl/components/g05_modules/containers.py",
+        "symbol": "Sequential.__getitem__"
+      },
+      {
+        "file": "minidl/components/g05_modules/containers.py",
+        "symbol": "count_parameters"
+      },
+      {
+        "file": "minidl/components/g05_modules/linear.py",
+        "symbol": "LinearOp.forward"
+      },
+      {
+        "file": "minidl/components/g05_modules/linear.py",
+        "symbol": "LinearOp.backward"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Parameter.__init__"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.__init__"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module._register"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.register_parameter"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.register_module"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.register_buffer"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module._walk"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module._named"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.named_parameters"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.parameters"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.named_buffers"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.train"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.eval"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Module.__call__"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Linear.__init__"
+      },
+      {
+        "file": "minidl/components/g05_modules/module.py",
+        "symbol": "Linear.forward"
+      }
+    ]
+  },
+  "G06": {
+    "title": "激活与损失",
+    "files": [
+      "minidl/components/g06_losses/activations.py",
+      "minidl/components/g06_losses/classification.py",
+      "minidl/components/g06_losses/losses.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g06_losses"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g06_losses/activations.py",
+        "symbol": "sigmoid"
+      },
+      {
+        "file": "minidl/components/g06_losses/activations.py",
+        "symbol": "Activation.__init__"
+      },
+      {
+        "file": "minidl/components/g06_losses/activations.py",
+        "symbol": "Activation.forward"
+      },
+      {
+        "file": "minidl/components/g06_losses/activations.py",
+        "symbol": "Activation.backward"
+      },
+      {
+        "file": "minidl/components/g06_losses/classification.py",
+        "symbol": "ConfigurableCrossEntropy.__init__"
+      },
+      {
+        "file": "minidl/components/g06_losses/classification.py",
+        "symbol": "ConfigurableCrossEntropy.forward"
+      },
+      {
+        "file": "minidl/components/g06_losses/classification.py",
+        "symbol": "ConfigurableCrossEntropy.backward"
+      },
+      {
+        "file": "minidl/components/g06_losses/losses.py",
+        "symbol": "MSE.forward"
+      },
+      {
+        "file": "minidl/components/g06_losses/losses.py",
+        "symbol": "MSE.backward"
+      }
+    ]
+  },
+  "G07": {
+    "title": "优化器与 MLP",
+    "files": [
+      "minidl/components/g07_optim_ann/mlp.py",
+      "minidl/components/g07_optim_ann/momentum.py",
+      "minidl/components/g07_optim_ann/optimizers.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g07_optim_ann"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g07_optim_ann/mlp.py",
+        "symbol": "build_mlp"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/momentum.py",
+        "symbol": "MomentumSGD.__init__"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/momentum.py",
+        "symbol": "MomentumSGD.step"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/momentum.py",
+        "symbol": "MomentumSGD.state_dict"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/momentum.py",
+        "symbol": "MomentumSGD.load_state_dict"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/optimizers.py",
+        "symbol": "unique_parameters"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/optimizers.py",
+        "symbol": "SGD.__init__"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/optimizers.py",
+        "symbol": "SGD.zero_grad"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/optimizers.py",
+        "symbol": "SGD.step"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/optimizers.py",
+        "symbol": "Adam.__init__"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/optimizers.py",
+        "symbol": "Adam.step"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/optimizers.py",
+        "symbol": "Adam.state_dict"
+      },
+      {
+        "file": "minidl/components/g07_optim_ann/optimizers.py",
+        "symbol": "Adam.load_state_dict"
+      }
+    ]
+  },
+  "G08": {
+    "title": "二维卷积",
+    "files": [
+      "minidl/components/g08_conv/conv2d.py",
+      "minidl/components/g08_conv/general_conv.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g08_conv"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g08_conv/conv2d.py",
+        "symbol": "Conv2dOp.forward"
+      },
+      {
+        "file": "minidl/components/g08_conv/conv2d.py",
+        "symbol": "conv2d"
+      },
+      {
+        "file": "minidl/components/g08_conv/general_conv.py",
+        "symbol": "GeneralConv2d.__init__"
+      },
+      {
+        "file": "minidl/components/g08_conv/general_conv.py",
+        "symbol": "GeneralConv2d.forward"
+      },
+      {
+        "file": "minidl/components/g08_conv/general_conv.py",
+        "symbol": "GeneralConv2d.backward"
+      }
+    ]
+  },
+  "G09": {
+    "title": "池化与展平",
+    "files": [
+      "minidl/components/g09_pool/general_pool.py",
+      "minidl/components/g09_pool/pooling.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g09_pool"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g09_pool/general_pool.py",
+        "symbol": "GeneralPool2d.__init__"
+      },
+      {
+        "file": "minidl/components/g09_pool/general_pool.py",
+        "symbol": "GeneralPool2d.forward"
+      },
+      {
+        "file": "minidl/components/g09_pool/general_pool.py",
+        "symbol": "GeneralPool2d.backward"
+      },
+      {
+        "file": "minidl/components/g09_pool/pooling.py",
+        "symbol": "Pool2d.__init__"
+      },
+      {
+        "file": "minidl/components/g09_pool/pooling.py",
+        "symbol": "Flatten.forward"
+      },
+      {
+        "file": "minidl/components/g09_pool/pooling.py",
+        "symbol": "Flatten.backward"
+      }
+    ]
+  },
+  "G10": {
+    "title": "CNN 组装",
+    "files": [
+      "minidl/components/g10_cnn/builder.py",
+      "minidl/components/g10_cnn/lenet.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g10_cnn"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g10_cnn/builder.py",
+        "symbol": "build_configurable_cnn"
+      },
+      {
+        "file": "minidl/components/g10_cnn/lenet.py",
+        "symbol": "build_lenet"
+      },
+      {
+        "file": "minidl/components/g10_cnn/lenet.py",
+        "symbol": "train_demo"
+      }
+    ]
+  },
+  "G11": {
+    "title": "正则化与归一化",
+    "files": [
+      "minidl/components/g11_regularization/batch_norm.py",
+      "minidl/components/g11_regularization/batch_norm2d.py",
+      "minidl/components/g11_regularization/dropout.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g11_regularization"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g11_regularization/batch_norm.py",
+        "symbol": "BatchNorm1d.__init__"
+      },
+      {
+        "file": "minidl/components/g11_regularization/batch_norm.py",
+        "symbol": "BatchNorm1d.forward"
+      },
+      {
+        "file": "minidl/components/g11_regularization/batch_norm.py",
+        "symbol": "BatchNorm1d.backward"
+      },
+      {
+        "file": "minidl/components/g11_regularization/batch_norm2d.py",
+        "symbol": "BatchNorm2d.__init__"
+      },
+      {
+        "file": "minidl/components/g11_regularization/dropout.py",
+        "symbol": "Dropout.__init__"
+      },
+      {
+        "file": "minidl/components/g11_regularization/dropout.py",
+        "symbol": "Dropout.forward"
+      },
+      {
+        "file": "minidl/components/g11_regularization/dropout.py",
+        "symbol": "Dropout.backward"
+      }
+    ]
+  },
+  "G12": {
+    "title": "Embedding 与批处理",
+    "files": [
+      "minidl/components/g12_embedding/batching.py",
+      "minidl/components/g12_embedding/embedding.py",
+      "minidl/components/g12_embedding/loader.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g12_embedding"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g12_embedding/batching.py",
+        "symbol": "pad_batch"
+      },
+      {
+        "file": "minidl/components/g12_embedding/embedding.py",
+        "symbol": "Embedding.__init__"
+      },
+      {
+        "file": "minidl/components/g12_embedding/embedding.py",
+        "symbol": "Embedding.forward"
+      },
+      {
+        "file": "minidl/components/g12_embedding/embedding.py",
+        "symbol": "Embedding.backward"
+      },
+      {
+        "file": "minidl/components/g12_embedding/loader.py",
+        "symbol": "batch_indices"
+      },
+      {
+        "file": "minidl/components/g12_embedding/loader.py",
+        "symbol": "restore_order"
+      }
+    ]
+  },
+  "G13": {
+    "title": "RNN 与时间循环",
+    "files": [
+      "minidl/components/g13_rnn/cell.py",
+      "minidl/components/g13_rnn/masked_scan.py",
+      "minidl/components/g13_rnn/scan.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g13_rnn"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g13_rnn/cell.py",
+        "symbol": "RNNCell.forward"
+      },
+      {
+        "file": "minidl/components/g13_rnn/cell.py",
+        "symbol": "RNNCell.backward"
+      },
+      {
+        "file": "minidl/components/g13_rnn/masked_scan.py",
+        "symbol": "masked_scan"
+      },
+      {
+        "file": "minidl/components/g13_rnn/scan.py",
+        "symbol": "scan"
+      },
+      {
+        "file": "minidl/components/g13_rnn/scan.py",
+        "symbol": "rnn_step_adapter"
+      }
+    ]
+  },
+  "G14": {
+    "title": "LSTM 与序列反传",
+    "files": [
+      "minidl/components/g14_lstm/cell.py",
+      "minidl/components/g14_lstm/sequence.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g14_lstm"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g14_lstm/cell.py",
+        "symbol": "_sigmoid"
+      },
+      {
+        "file": "minidl/components/g14_lstm/cell.py",
+        "symbol": "LSTMCell.forward"
+      },
+      {
+        "file": "minidl/components/g14_lstm/cell.py",
+        "symbol": "LSTMCell.backward"
+      },
+      {
+        "file": "minidl/components/g14_lstm/cell.py",
+        "symbol": "lstm_step"
+      },
+      {
+        "file": "minidl/components/g14_lstm/sequence.py",
+        "symbol": "LSTMSequence.forward"
+      },
+      {
+        "file": "minidl/components/g14_lstm/sequence.py",
+        "symbol": "LSTMSequence.backward"
+      }
+    ]
+  },
+  "G15": {
+    "title": "GRU 与序列反传",
+    "files": [
+      "minidl/components/g15_gru/cell.py",
+      "minidl/components/g15_gru/sequence.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g15_gru"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g15_gru/cell.py",
+        "symbol": "GRUCell.forward"
+      },
+      {
+        "file": "minidl/components/g15_gru/cell.py",
+        "symbol": "GRUCell.backward"
+      },
+      {
+        "file": "minidl/components/g15_gru/cell.py",
+        "symbol": "gru_step_adapter"
+      },
+      {
+        "file": "minidl/components/g15_gru/cell.py",
+        "symbol": "compare_parameter_counts"
+      },
+      {
+        "file": "minidl/components/g15_gru/sequence.py",
+        "symbol": "GRUSequence.forward"
+      },
+      {
+        "file": "minidl/components/g15_gru/sequence.py",
+        "symbol": "GRUSequence.backward"
+      }
+    ]
+  },
+  "G16": {
+    "title": "注意力基础",
+    "files": [
+      "minidl/components/g16_attention_ops/broadcast_matmul.py",
+      "minidl/components/g16_attention_ops/layer_norm.py",
+      "minidl/components/g16_attention_ops/matrix_mask.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g16_attention_ops"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g16_attention_ops/broadcast_matmul.py",
+        "symbol": "BroadcastMatmul.forward"
+      },
+      {
+        "file": "minidl/components/g16_attention_ops/broadcast_matmul.py",
+        "symbol": "BroadcastMatmul.backward"
+      },
+      {
+        "file": "minidl/components/g16_attention_ops/layer_norm.py",
+        "symbol": "LayerNorm.forward"
+      },
+      {
+        "file": "minidl/components/g16_attention_ops/layer_norm.py",
+        "symbol": "LayerNorm.backward"
+      },
+      {
+        "file": "minidl/components/g16_attention_ops/matrix_mask.py",
+        "symbol": "BatchedMatmul.forward"
+      },
+      {
+        "file": "minidl/components/g16_attention_ops/matrix_mask.py",
+        "symbol": "causal_mask"
+      }
+    ]
+  },
+  "G17": {
+    "title": "单头注意力",
+    "files": [
+      "minidl/components/g17_self_attention/attention.py",
+      "minidl/components/g17_self_attention/masks.py",
+      "minidl/components/g17_self_attention/positions.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g17_self_attention"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g17_self_attention/attention.py",
+        "symbol": "ScaledDotProduct.forward"
+      },
+      {
+        "file": "minidl/components/g17_self_attention/attention.py",
+        "symbol": "ScaledDotProduct.backward"
+      },
+      {
+        "file": "minidl/components/g17_self_attention/masks.py",
+        "symbol": "combine_masks"
+      },
+      {
+        "file": "minidl/components/g17_self_attention/positions.py",
+        "symbol": "sinusoidal_positions"
+      }
+    ]
+  },
+  "G18": {
+    "title": "多头注意力与 Encoder",
+    "files": [
+      "minidl/components/g18_encoder/block.py",
+      "minidl/components/g18_encoder/multihead.py",
+      "minidl/components/g18_encoder/stack.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g18_encoder"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g18_encoder/block.py",
+        "symbol": "build_encoder_block"
+      },
+      {
+        "file": "minidl/components/g18_encoder/multihead.py",
+        "symbol": "build_multihead"
+      },
+      {
+        "file": "minidl/components/g18_encoder/stack.py",
+        "symbol": "build_encoder_stack"
+      }
+    ]
+  },
+  "G19": {
+    "title": "因果语言模型",
+    "files": [
+      "minidl/components/g19_decoder/decoding.py",
+      "minidl/components/g19_decoder/language_model.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g19_decoder"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g19_decoder/decoding.py",
+        "symbol": "batch_generate"
+      },
+      {
+        "file": "minidl/components/g19_decoder/language_model.py",
+        "symbol": "make_lm_batch"
+      },
+      {
+        "file": "minidl/components/g19_decoder/language_model.py",
+        "symbol": "build_decoder"
+      },
+      {
+        "file": "minidl/components/g19_decoder/language_model.py",
+        "symbol": "generate"
+      }
+    ]
+  },
+  "G20": {
+    "title": "模型持久化",
+    "files": [
+      "minidl/components/g20_checkpoint/atomic.py",
+      "minidl/components/g20_checkpoint/checkpoint.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g20_checkpoint"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g20_checkpoint/atomic.py",
+        "symbol": "atomic_save_arrays"
+      },
+      {
+        "file": "minidl/components/g20_checkpoint/atomic.py",
+        "symbol": "read_arrays"
+      },
+      {
+        "file": "minidl/components/g20_checkpoint/atomic.py",
+        "symbol": "inspect_checkpoint"
+      },
+      {
+        "file": "minidl/components/g20_checkpoint/checkpoint.py",
+        "symbol": "_targets"
+      },
+      {
+        "file": "minidl/components/g20_checkpoint/checkpoint.py",
+        "symbol": "state_dict"
+      },
+      {
+        "file": "minidl/components/g20_checkpoint/checkpoint.py",
+        "symbol": "save_weights"
+      },
+      {
+        "file": "minidl/components/g20_checkpoint/checkpoint.py",
+        "symbol": "load_weights"
+      }
+    ]
+  },
+  "G21": {
+    "title": "图像上采样与转置卷积",
+    "files": [
+      "minidl/components/g21_upsampling/upsampling.py",
+      "minidl/components/g21_upsampling/transpose_conv.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g21_upsampling"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g21_upsampling/upsampling.py",
+        "symbol": "NearestUpsample2d.__init__"
+      },
+      {
+        "file": "minidl/components/g21_upsampling/upsampling.py",
+        "symbol": "NearestUpsample2d.forward"
+      },
+      {
+        "file": "minidl/components/g21_upsampling/upsampling.py",
+        "symbol": "NearestUpsample2d.backward"
+      },
+      {
+        "file": "minidl/components/g21_upsampling/upsampling.py",
+        "symbol": "BilinearUpsample2d.__init__"
+      },
+      {
+        "file": "minidl/components/g21_upsampling/upsampling.py",
+        "symbol": "BilinearUpsample2d.forward"
+      },
+      {
+        "file": "minidl/components/g21_upsampling/upsampling.py",
+        "symbol": "BilinearUpsample2d.backward"
+      },
+      {
+        "file": "minidl/components/g21_upsampling/transpose_conv.py",
+        "symbol": "ConvTranspose2dOp.__init__"
+      },
+      {
+        "file": "minidl/components/g21_upsampling/transpose_conv.py",
+        "symbol": "ConvTranspose2dOp.forward"
+      },
+      {
+        "file": "minidl/components/g21_upsampling/transpose_conv.py",
+        "symbol": "ConvTranspose2dOp.backward"
+      }
+    ]
+  },
+  "G22": {
+    "title": "多头交叉注意力",
+    "files": [
+      "minidl/components/g22_cross_attention/cross_attention.py",
+      "minidl/components/g22_cross_attention/multihead.py"
+    ],
+    "module_prefixes": [
+      "minidl.components.g22_cross_attention"
+    ],
+    "fill_points": [
+      {
+        "file": "minidl/components/g22_cross_attention/cross_attention.py",
+        "symbol": "combine_cross_masks"
+      },
+      {
+        "file": "minidl/components/g22_cross_attention/cross_attention.py",
+        "symbol": "ScaledCrossAttention.forward"
+      },
+      {
+        "file": "minidl/components/g22_cross_attention/cross_attention.py",
+        "symbol": "ScaledCrossAttention.backward"
+      },
+      {
+        "file": "minidl/components/g22_cross_attention/multihead.py",
+        "symbol": "MultiHeadCrossAttentionOp.__init__"
+      },
+      {
+        "file": "minidl/components/g22_cross_attention/multihead.py",
+        "symbol": "MultiHeadCrossAttentionOp.forward"
+      },
+      {
+        "file": "minidl/components/g22_cross_attention/multihead.py",
+        "symbol": "MultiHeadCrossAttentionOp.backward"
+      }
+    ]
+  }
+}

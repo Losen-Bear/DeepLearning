@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+outputs/
+.minidl-build-*/
+.minidl-wheel-*/
+
+# 提交材料中的缓存与中间文件
+实验提交/**/*.pyc

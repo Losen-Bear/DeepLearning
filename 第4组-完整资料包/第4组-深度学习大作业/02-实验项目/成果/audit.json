@@ -1,0 +1,132 @@
+{
+  "data_sha256": "2c619960b12031ab25e55d6f83f3576bc0713adc2a38e1cf21b432e4c3824828",
+  "unique_inputs": 8479,
+  "verified_runs": {
+    "E1_42": {
+      "best_epoch": 11,
+      "weights_sha256": "48900cc9eaac37729ff942e13440b10c5cfafadc52e70713ad0766511f6ed392",
+      "correct": 805,
+      "macro_f1": 0.9348472506559229
+    },
+    "E1_137": {
+      "best_epoch": 10,
+      "weights_sha256": "47ce142808eabc012b2b6e7e2954c2500cd562db5724ddd25613d8d209aa0fb5",
+      "correct": 812,
+      "macro_f1": 0.9446603322315759
+    },
+    "E1_2026": {
+      "best_epoch": 10,
+      "weights_sha256": "15918c22846cb0cb2e1d760c0e54282ad6cb270ab1eb44759c6270c1ced9124f",
+      "correct": 807,
+      "macro_f1": 0.938272883459665
+    },
+    "E2_42": {
+      "best_epoch": 12,
+      "weights_sha256": "e35066fea440892b7ae5b9162052dd1493f529a03b150d9dbe175215b5b38862",
+      "correct": 827,
+      "macro_f1": 0.9608505591107928
+    },
+    "E2_137": {
+      "best_epoch": 18,
+      "weights_sha256": "b82111ef1409c122c40c8d3fe74293b4796ced8c2b64dc9dcefac7d74794f1b0",
+      "correct": 824,
+      "macro_f1": 0.9609676981786256
+    },
+    "E2_2026": {
+      "best_epoch": 19,
+      "weights_sha256": "2530c59de4d40c58c00c4ef3aa015363ea0ef9cbe8be344c48384d98feb125b1",
+      "correct": 827,
+      "macro_f1": 0.9617684476921325
+    },
+    "E3_42": {
+      "best_epoch": 17,
+      "weights_sha256": "e1d32a91b4fbab7d94905ee48d3578588634ca5413fdb346db673a2f27d75f1f",
+      "correct": 827,
+      "macro_f1": 0.9618045503396956
+    },
+    "E3_137": {
+      "best_epoch": 13,
+      "weights_sha256": "9d47f8672e430b615eedb0178284609e4209176c6a1eec3a3209ae722a809626",
+      "correct": 828,
+      "macro_f1": 0.9635269200294487
+    },
+    "E3_2026": {
+      "best_epoch": 19,
+      "weights_sha256": "0246ef6fa916429baccfbe21a30b38578b5c767f7e2b999e52c06e5151e028a0",
+      "correct": 827,
+      "macro_f1": 0.9624845613496704
+    },
+    "E4_42": {
+      "best_epoch": 17,
+      "weights_sha256": "e6222d38c8a5fb45cd03bda93fd72b55b42fc47cad18dc0517ad7e3556a162f3",
+      "correct": 827,
+      "macro_f1": 0.9634347942894709
+    },
+    "E4_137": {
+      "best_epoch": 17,
+      "weights_sha256": "845c256ddae611da58ef656fb47b0e5638e657038f68916021c01e564d63a903",
+      "correct": 822,
+      "macro_f1": 0.9567585715916864
+    },
+    "E4_2026": {
+      "best_epoch": 19,
+      "weights_sha256": "584eda0ea854743424453c7b103cd96b0673b1eb99384b238635969477da0bec",
+      "correct": 825,
+      "macro_f1": 0.9603294865365022
+    },
+    "E5_42": {
+      "best_epoch": 19,
+      "weights_sha256": "f63ecdb4f0cd6c8d640d717f9198815522b557977b16d4b612164b264d4f7737",
+      "correct": 824,
+      "macro_f1": 0.958140731746297
+    },
+    "E5_137": {
+      "best_epoch": 13,
+      "weights_sha256": "9df9b7605114e31de07c8661f2047c388d3d8575af174c99cf97782c1788c255",
+      "correct": 825,
+      "macro_f1": 0.9599855104562872
+    },
+    "E5_2026": {
+      "best_epoch": 19,
+      "weights_sha256": "4537596c2e98c2e963d704b3394dd3bea6397e217a22e6aef226dbe15027482a",
+      "correct": 826,
+      "macro_f1": 0.9590502364408495
+    },
+    "E6_42": {
+      "best_epoch": 19,
+      "weights_sha256": "3e94c86f9e4bbbb4f399b15cc4dcceb75101848126aa92e98110f2f9db0210a8",
+      "correct": 828,
+      "macro_f1": 0.9649107432442726
+    },
+    "E6_137": {
+      "best_epoch": 18,
+      "weights_sha256": "ab89d93a386b26bd871cb073ee22798835c5aa208c4791df7f39342d60942712",
+      "correct": 825,
+      "macro_f1": 0.9616833855168064
+    },
+    "E6_2026": {
+      "best_epoch": 20,
+      "weights_sha256": "52a42e51b3ec95d3c549f60cb881cf682706b42c47ea0dd8bee765c93df5c569",
+      "correct": 830,
+      "macro_f1": 0.9647181807688885
+    },
+    "C1_42": {
+      "best_epoch": 19,
+      "weights_sha256": "88388d7a535bd302476a2afeb805f73c8fbf5320f1ce34ebc0ce6f3204880c77",
+      "correct": 829,
+      "macro_f1": 0.9662853631856351
+    },
+    "C1_137": {
+      "best_epoch": 14,
+      "weights_sha256": "b1fecc1f943b539565f8284b1e9445dc28b72d65b2f419c56d484e06a286b174",
+      "correct": 825,
+      "macro_f1": 0.963053642922518
+    },
+    "C1_2026": {
+      "best_epoch": 19,
+      "weights_sha256": "9385f5bfa6fccf7d03602c7e8a7ff6e6b2df6240327cdc4bcddab78c45d37aa6",
+      "correct": 828,
+      "macro_f1": 0.9638504154962455
+    }
+  }
+}
