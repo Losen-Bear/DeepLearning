@@ -11,9 +11,38 @@ python -B src/review.py
 python -B src/collect.py
 ```
 
-审计不修改归档。它检查输入摘要、训练来源、最佳轮次、验证宏 F1 和逐图概率，并重算混淆矩阵及三次运行的均值与样本标准差。E1–E6 使用[历史快照](../results/sources/train-first.py)，C1 使用[现行训练脚本](../src/train.py)。两份脚本的字节摘要均按训练时的换行保留。收件与复标结果写入本地 `outputs/`。首次复标请直接使用[已生成的五页](../tools/annotation/review)。
+审计不修改归档。它检查输入摘要、训练来源、最佳轮次、验证宏 F1 和逐图概率，并重算混淆矩阵及三次运行的均值与样本标准差。E1–E6 使用[历史快照](../results/sources/train-first.py)，C1 使用[现行训练脚本](../src/train.py)。两份脚本的字节摘要均按训练时的换行保留。收件与复标结果写入本地 `outputs/`。[五页复标任务](../tools/annotation/review)保留供追溯。
 
-## 在独立目录复跑
+## 清洗后重训
+
+从仓库根目录执行。程序读取[四份原件](../data/annotations/H6-94F7C3667A)，校验原始输入摘要、ID、标签及三张表，再生成新的 NPZ、清单和统计。清洗程序只接受尚不存在的工作目录。已有副本需复用时，设置变量后跳过清洗命令。切勿在此目录再次运行 `prepare.py`，否则会用未清洗数据覆盖副本。
+
+PowerShell
+
+```powershell
+$env:INKMATH_WORKDIR = Join-Path $PWD 'workspaces/clean-v1'
+python -B src/clean.py
+```
+
+Linux 或 macOS
+
+```bash
+export INKMATH_WORKDIR="$PWD/workspaces/clean-v1"
+python -B src/clean.py
+```
+
+确认输出的训练、验证、测试量依次为 6854、764、848。在同一终端先跑 E2，再完成全部配置。已验证的运行会自动跳过。
+
+```bash
+python -B src/train.py --codes E2 --seeds 42 --workers 1
+python -B src/train.py --workers 4
+python -B src/evaluate.py
+python -B src/audit.py
+```
+
+比较 `workspaces/clean-v1/results/public/` 与根目录 `results/public/` 下相同配置、相同种子的预测和指标。下节是单独复现原始基准的另一条路径。切换版本前请先核对工作目录。
+
+## 在独立目录复跑首轮基准
 
 下列命令会创建一个新目录并复制首轮输入。建议每个实验版本使用不同目录。PowerShell 示例为
 
@@ -35,7 +64,7 @@ mkdir "$INKMATH_WORKDIR" && mkdir "$INKMATH_WORKDIR/results" && cp -R data "$INK
 
 如果目标已存在，停止并换名。仅需重建公开数据时在新工作区运行 `python -B src/prepare.py`，它会验证本地归档并重写预处理文件。不同版本生成的压缩字节可能不同。复核首轮权重时应使用原始 NPZ。
 
-若有正式改标或剔除，在新工作区按[裁定说明](experiments.md#从裁定到模型版本)更新训练数组、清单、类别计数和裁定记录，并逐项比对验证及测试数组与原始版本相同。保持种子、配置和轮次不变。先用一个配置试跑，再完成全套训练。
+保持种子、配置和轮次不变。先用一个配置试跑，再完成全套训练。
 
 ```bash
 python -B src/train.py --codes E2 --seeds 42 --workers 1

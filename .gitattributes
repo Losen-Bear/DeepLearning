@@ -6,3 +6,7 @@
 data/handwriting/**/*.json -text
 src/train.py -text whitespace=cr-at-eol
 results/sources/train-first.py -text whitespace=cr-at-eol
+
+# Preserve the browser exports exactly, including UTF-8 BOM and CSV line endings.
+data/annotations/**/*.csv -text whitespace=cr-at-eol
+data/annotations/**/*.json -text
