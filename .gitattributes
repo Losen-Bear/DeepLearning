@@ -26,3 +26,7 @@ tools/atlas-template.html text eol=lf
 experiments/external-v1/*.json -text whitespace=cr-at-eol
 experiments/external-v1/outputs/** -text whitespace=cr-at-eol
 experiments/external-v1/outputs/figures/**/*.svg binary linguist-generated=true
+
+experiments/generalization/*.csv -text whitespace=cr-at-eol
+experiments/generalization/*.html text eol=lf
+tools/generalization-template.html text eol=lf

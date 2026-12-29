@@ -18,6 +18,12 @@
 
 *图中示例来自 Martin Thoma 发布的 [HASYv2](https://zenodo.org/records/259444)。右侧绿色条显示各行的笔迹强度，上方蓝色条显示各列的笔迹强度。*
 
+## 泛化与错误案例
+
+[分析报告](experiments/generalization/README.md) · [离线交互报告](experiments/generalization/G04-generalization.html) · [逐图配对](experiments/generalization/discordant.csv) · [全部误判](experiments/generalization/errors.csv)
+
+下载交互报告并在浏览器打开，可切换全部 79 张出现过误判的样本，逐组查看预测和概率。E6 比 C1 在外测中多答对的 6 次预测仅涉及 4 张图。在公开测试上，E6 有 9 次单独答对，C1 有 8 次单独答对。
+
 ## 真实笔迹外测结果
 
 ![七种配置在公开测试和真实笔迹上的宏 F1、准确率及差值](experiments/external-v1/outputs/figures/01-generalization.png)

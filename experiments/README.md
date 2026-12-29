@@ -12,6 +12,8 @@
 
 ## 按研究问题查找
 
+- 真实笔迹上的满分能否推广？见[泛化能力与错误案例分析](generalization/README.md)和[离线错例浏览页](generalization/G04-generalization.html)。
+
 - 人工清洗是否改善公开测试成绩？看[同配置、同种子配对变化](clean-v1/results/paired.csv)，注意两轮 Python 和 NumPy 版本差异。
 - 双投影与平移增强分别有什么贡献？看[公开消融对照图](../docs/atlas/overview/05-ablation.png)与[外测配对表](external-v1/outputs/figures/外测配对.csv)。
 - 哪些类别和笔迹容易混淆？看[逐类 F1](external-v1/outputs/figures/逐类F1.csv)和[9 张笔迹的错误分布](external-v1/README.md#9-张出现过误判的笔迹)。
