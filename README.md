@@ -4,11 +4,31 @@
 
 手写的 **⊂** 和 **⊆** 可能只差一条短横。把图像缩小到 24 × 24 后，这条线可能只剩一行浅色像素。卷积网络能否保留这样的细节？如果再告诉模型每一行、每一列有多少笔迹，它能否更准确地区分这些符号？
 
-[可视化训练面板](#实验特色可视化训练面板) · [快速开始](#快速开始) · [实验设计与逐类统计](docs/experiments.md) · [真实笔迹](data/handwriting) · [清洗记录](data/annotations/H6-94F7C3667A) · [复现实验](docs/reproduction.md) · [参与贡献](CONTRIBUTING.md)
+[清洗后公开结果](#清洗后公开结果) · [组员查阅指南](experiments/clean-v1/README.md) · [可视化训练面板](#实验特色可视化训练面板) · [快速开始](#快速开始) · [实验设计与逐类统计](docs/experiments.md) · [真实笔迹](data/handwriting) · [清洗记录](data/annotations/H6-94F7C3667A) · [复现实验](docs/reproduction.md) · [参与贡献](CONTRIBUTING.md)
 
 ![四个易混淆符号及其行列投影，右侧为行均值，上方为列均值](results/figures/行列投影示意.png)
 
 *图中示例来自 Martin Thoma 发布的 [HASYv2](https://zenodo.org/records/259444)。右侧绿色条显示各行的笔迹强度，上方蓝色条显示各列的笔迹强度。*
+
+## 清洗后公开结果
+
+**21/21 组已通过审计。** 每组训练 20 轮，按验证集宏 F1 选轮，再对同一批 848 张公开测试图评估。下表为三个种子的均值 ± 样本标准差。差值按未舍入均值计算，正数表示重训后提高。
+
+| 编号 | 配置 | 准确率（%） | 宏 F1（%） | 宏 F1 较首轮变化（百分点） |
+| --- | --- | ---: | ---: | ---: |
+| E1 | MLP | 95.32 ± 0.38 | 94.00 ± 0.52 | +0.078 |
+| E2 | CNN | 97.01 ± 0.48 | 95.47 ± 0.77 | -0.645 |
+| E3 | CNN + 行投影 | 97.17 ± 0.47 | 95.54 ± 0.83 | -0.722 |
+| E4 | CNN + 列投影 | 97.33 ± 0.14 | 95.92 ± 0.23 | -0.098 |
+| E5 | CNN + 双投影 | 97.25 ± 0.30 | 95.75 ± 0.55 | -0.157 |
+| E6 | CNN + 双投影 + 平移 | 97.60 ± 0.34 | 96.28 ± 0.47 | -0.100 |
+| C1 | CNN + 平移 | 97.56 ± 0.45 | 96.28 ± 0.32 | -0.158 |
+
+**E6 平均准确率最高，C1 平均宏 F1 最高。** 两者宏 F1 仅相差约 0.005 个百分点。平移增强在两组对照中都有提高，双投影在平移增强条件下没有显示出稳定的额外收益。清洗后仅 E1 的平均宏 F1 上升。两轮的 Python 和 NumPy 版本不同，不能把全部变化归因于清洗。
+
+[组内实验报告](experiments/clean-v1/README.md) · [7 种配置汇总](experiments/clean-v1/results/public/summary.csv) · [21 组配对明细](experiments/clean-v1/results/paired.csv) · [审计记录](experiments/clean-v1/results/audit.json) · [下载后打开离线实操指导书](docs/retraining.html)
+
+![三种随机种子下各配置的测试宏 F1 变化，横轴零点左侧代表下降](experiments/clean-v1/results/figures/配对变化.png)
 
 ## 实验特色：可视化训练面板
 
@@ -39,14 +59,14 @@
 | --- | --- | --- |
 | [HASYv2 第 6 折](data/hasy8) | 6,867 张训练、764 张验证、848 张测试。7 种配置 × 3 个种子，21 份权重已逐图复核 | 保留首轮基准以便配对比较 |
 | [公开训练图抽检](tools/annotation) | 800 张初标，772 张与原标签一致，13 张选了其他符号，15 张无法辨认 | 28 张已全部复标并裁定 |
-| [训练集清洗](data/annotations/H6-94F7C3667A) | 800 张中保留原标 780 张、改标 7 张、剔除 13 张。清洗后训练集 **6,854 张** | 用相同的 7 种配置和 3 个种子重训 |
+| [训练集清洗](data/annotations/H6-94F7C3667A) | 800 张中保留原标 780 张、改标 7 张、剔除 13 张。清洗后训练集 **6,854 张** | 已完成重训，见[逐组对比](experiments/clean-v1/results/paired.csv) |
 | [真实手写符号](data/handwriting) | 5 份采集原件与 5 份复核件配对一致。80 张通过，每类 10 张，隔离 0 张 | 锁定训练集、权重与指标后再做独立外测 |
 
 **80/80 是提示与同伴盲审的一致数。模型尚未在这批笔迹上正式评估。** 真实笔迹只用于独立外测，不参与训练、选轮或调参。
 
 ## 快速开始
 
-使用 Python 3.10+ 和 CPU。仓库已包含 MiniDL、预处理输入与首轮权重。安装依赖后可离线复核，无需另行下载数据或训练。
+使用 Python 3.10+ 和 CPU。仓库已包含 MiniDL、两轮预处理输入与 42 份权重。安装依赖后可离线复核，无需另行下载数据或训练。
 
 ```bash
 git clone https://github.com/Losen-Bear/DeepLearning.git
@@ -54,10 +74,11 @@ cd DeepLearning
 python -m pip install -r requirements.txt
 python -B src/check_math.py
 python -B src/audit.py
+python -B src/verify_clean.py
 python -B src/collect.py
 ```
 
-第一项检查七种模型的梯度。审计成功会显示 `8479 images, 21 runs`。收件检查应显示收到 80、可用 80，可打开本地 `outputs/笔迹核对.html` 逐张查看。所有命令默认从仓库根目录执行。
+第一项检查七种模型的梯度。首轮审计应显示 `8479 images, 21 runs`，第二轮应显示 `8466 images, 21 runs`，并通过配对核验。收件检查应显示收到 80、可用 80，可打开本地 `outputs/笔迹核对.html` 逐张查看。所有命令默认从仓库根目录执行。
 
 ## 项目结构
 
@@ -68,6 +89,7 @@ python -B src/collect.py
 | [data/hasy8](data/hasy8) · [data/handwriting](data/handwriting) | 公开训练与测试数据、独立外测原件及配对复核记录 |
 | [tools](tools) | [可视化训练面板](tools/training_panel.py) · [手写采集页](tools/collector/index.html) · [初标与汇总](tools/annotation) · [独立复标](tools/annotation/review) |
 | [results](results) | [首轮权重和日志](results/runs) · [逐图预测](results/public) · [图表](results/figures) · [收件统计](results/handwriting/summary.json) |
+| [experiments/clean-v1](experiments/clean-v1) | [清洗数据](experiments/clean-v1/data/hasy8) · [权重与日志](experiments/clean-v1/results/runs) · [公开预测](experiments/clean-v1/results/public) · [图表](experiments/clean-v1/results/figures) |
 | [docs](docs) · [tests](tests) | 实验原理、复现说明、[AI 使用记录](docs/ai-review.md)和项目测试 |
 | [archive](archive) | 课程模板及原版组内材料。历史文件保留旧路径，当前运行命令见本页 |
 
@@ -87,13 +109,13 @@ flowchart TD
     H --> I["28 张分歧已裁定 · 保留 8 / 改标 7 / 剔除 13"]
     I --> J["清洗后训练集 6,854 张"]
     G --> R
-    J --> K["按原配置重训 · 面板逐轮显示曲线 · 待完成"]
+    J --> K["清洗后重训完成 · 21 组"]
     D --> K
-    K --> M["锁定各配置对应的权重和指标"]
-    M --> N["公开测试复核"]
+    K --> N["公开评估与审计通过"]
+    N --> M["小组确认外测权重清单与指标"]
     E --> N
     O["真实笔迹 · 80 张通过"] --> P["同伴盲审、去重和隔离"]
-    P --> Q["独立外测"]
+    P --> Q["独立外测 · 待开展"]
     M --> Q
     N --> R["比较各类 F1、混淆、错例与运行波动"]
     Q --> R
@@ -123,11 +145,9 @@ C1 是看到 E1–E6 的公开结果后追加的探索性实验。三次训练�
 
 ## 下一步
 
-[四份裁定原件](data/annotations/H6-94F7C3667A)与[清洗程序](src/clean.py)已归档。上表仍为清洗前的首轮基准，模型重训与真实外测尚未完成。
-
-1. 复核归档说明里两条剔除理由的文字差异，确认最终动作。在独立工作区[生成清洗副本并复跑](docs/reproduction.md#清洗后重训)。保留首轮权重、验证集和公开测试集。
-2. 按配置和种子配对，比较清洗前后的宏 F1、准确率及四对易混符号的错误数。沿用验证宏 F1 选轮规则。
-3. 锁定权重与指标后，再对 80 张独立手写符号做外测，报告各书写者分母、类别差异和样本局限。
+1. 组内核对[重训审计清单](experiments/clean-v1/results/audit.json)和[配对分析](experiments/clean-v1/README.md)。写报告时保留[两条裁定理由的文字差异](data/annotations/H6-94F7C3667A)及两轮环境差异。
+2. 在看真实笔迹成绩前，确认 21 份权重、主指标宏 F1、辅助指标准确率及按人统计方法。按[独立外测步骤](docs/reproduction.md#锁定后再做真实外测)在独立目录完成一次评估。
+3. 报告各书写者正确数、分母、逐类 F1 和错例，说明 5 人、80 张的小样本限制。不要用外测集调参或更换权重。
 
 ## 来源与许可
 

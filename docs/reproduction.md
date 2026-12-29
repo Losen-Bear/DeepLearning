@@ -13,6 +13,12 @@ python -B src/collect.py
 
 审计不修改归档。它检查输入摘要、训练来源、最佳轮次、验证宏 F1 和逐图概率，并重算混淆矩阵及三次运行的均值与样本标准差。E1–E6 使用[历史快照](../results/sources/train-first.py)，C1 使用[现行训练脚本](../src/train.py)。两份脚本的字节摘要均按训练时的换行保留。收件与复标结果写入本地 `outputs/`。[五页复标任务](../tools/annotation/review)保留供追溯。
 
+## 只核对清洗后归档
+
+在仓库根目录运行 `python -B src/verify_clean.py`。脚本固定读取 [experiments/clean-v1](../experiments/clean-v1)，不依赖本机的 `workspaces`。它在临时目录用四份裁定原件重建数组和清单，核验 21 份权重、逐图预测、汇总与配对结果。应显示 `8466 images, 21 runs` 及 `21 paired comparisons verified`。无需重训，也不会运行外测。
+
+只想看图表可读[组内实验报告](../experiments/clean-v1/README.md)。下载仓库后可双击 [retraining.html](retraining.html)，在第 06 步导入 `experiments/clean-v1/results/public/results.json`，查看配对差值。第 01–05 步仅供自行重训时使用。
+
 ## 清洗后重训
 
 从仓库根目录执行。程序读取[四份原件](../data/annotations/H6-94F7C3667A)，校验原始输入摘要、ID、标签及三张表，再生成新的 NPZ、清单和统计。清洗程序只接受尚不存在的工作目录。已有副本需复用时，设置变量后跳过清洗命令。切勿在此目录再次运行 `prepare.py`，否则会用未清洗数据覆盖副本。
@@ -78,7 +84,26 @@ python -B src/figures.py
 
 ## 锁定后再做真实外测
 
-保存清洗决定、权重摘要、指标和比较方案。若零变更并决定沿用首轮权重，在新的终端进入仓库根目录，确保未设置 `INKMATH_WORKDIR`。若已重训，保留指向新工作区的变量。真实笔迹统一从仓库的 `data/handwriting` 读取。
+组内先核对[权重摘要](../experiments/clean-v1/results/audit.json)、清洗决定、指标和比较方案。使用发布版时，先运行 `python -B src/verify_clean.py`，再将已核验的归档复制到新的本地目录。以下命令均从仓库根目录执行，目标已存在时停止，避免覆盖历史外测。真实笔迹统一从 `data/handwriting` 读取。
+
+PowerShell
+
+```powershell
+$env:INKMATH_WORKDIR = Join-Path $PWD 'workspaces/external-v1'
+if (Test-Path -LiteralPath $env:INKMATH_WORKDIR) { throw 'Use a new directory' }
+New-Item -ItemType Directory -Path $env:INKMATH_WORKDIR -ErrorAction Stop | Out-Null
+Copy-Item -Recurse experiments/clean-v1/data,experiments/clean-v1/results -Destination $env:INKMATH_WORKDIR -ErrorAction Stop
+python -B src/audit.py
+```
+
+Linux 或 macOS
+
+```bash
+export INKMATH_WORKDIR="$PWD/workspaces/external-v1"
+mkdir -p workspaces && mkdir "$INKMATH_WORKDIR" && cp -R experiments/clean-v1/data experiments/clean-v1/results "$INKMATH_WORKDIR/" && python -B src/audit.py
+```
+
+确认审计输出为 `8466 images, 21 runs`，在同一个终端继续。不要将工作区设置为发布目录。
 
 ```bash
 python -B src/collect.py

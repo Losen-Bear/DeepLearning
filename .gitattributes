@@ -10,3 +10,7 @@ results/sources/train-first.py -text whitespace=cr-at-eol
 # Preserve the browser exports exactly, including UTF-8 BOM and CSV line endings.
 data/annotations/**/*.csv -text whitespace=cr-at-eol
 data/annotations/**/*.json -text
+
+# Preserve the published clean run byte for byte on Windows and Linux.
+experiments/clean-v1/**/*.json -text whitespace=cr-at-eol
+experiments/clean-v1/**/*.csv -text whitespace=cr-at-eol

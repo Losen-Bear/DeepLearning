@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G04 · 清洗后模型重训任务指导书</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;color:#192f3e;background:#f4f6f6;font:16px/1.78 "Segoe UI","Microsoft YaHei",sans-serif;--teal:#00695e;--muted:#516775;--line:#d9e3e4}main{max-width:1190px;display:grid;grid-template-columns:212px minmax(0,1fr);margin:auto;padding:28px 20px 100px;gap:28px}aside{position:sticky;top:28px;align-self:start;font-size:14px;padding:15px 0}article{min-width:0}a{color:var(--teal);text-underline-offset:4px}aside a{display:block;color:#365260;text-decoration:none;padding:7px 9px;border-left:2px solid #d3ddde}aside a:hover,aside a.on{color:var(--teal);background:#e3efed;border-color:var(--teal)}aside a.done:after{content:"✓";float:right;color:var(--teal)}.tag, .eyebrow{letter-spacing:1.6px;font-size:13px;font-weight:700;color:var(--teal)}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,39px);letter-spacing:.6px;line-height:1.35;margin:13px 0}h2{font-size:24px;line-height:1.5}h3{margin-top:22px;font-size:18px}header,section{background:#fff;padding:clamp(19px,3vw,35px);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow-wrap:anywhere}header{background:#123346;color:white;border-color:#123346}header .eyebrow{color:#90e7d7}header p{color:#dbe8ed}.facts{border-top:1px solid #486273;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:16px;margin-top:22px}.facts strong{display:block;color:#fbffff;font-size:25px}.facts span{font-size:14px;color:#bbd2de}.cue,.warn,.q{border-left:4px solid #108778;background:#eaf6f3;padding:12px 16px;margin:15px 0}.warn{background:#fff5df;border-color:#c77c11;color:#614206}.q{background:#edf3fa;border-color:#5786b9}code,pre,.mono{font-family:Consolas,"Cascadia Code",monospace;font-size:.93em}code{background:#edf2f5;border-radius:4px;padding:2px 4px;color:#163e58}.terminal{background:#122935;color:#f0f6fa;border-radius:9px;margin:14px 0;overflow:hidden}.bar{display:flex;gap:12px;justify-content:space-between;align-items:center;background:#213f4f;font-size:13px;color:#c7dfe8;padding:8px 14px}pre{margin:0;overflow:auto;line-height:1.65;padding:14px 16px;tab-size:4;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}button,.btn{font:inherit;font-size:14px;background:var(--teal);color:white;border:none;border-radius:6px;padding:7px 13px;cursor:pointer}button:hover{filter:brightness(1.15)}button:disabled{opacity:.55;cursor:default}.bar button{padding:3px 11px;background:#d4ede9;color:#173b3b}.sub{font-size:14px;color:var(--muted)}.wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 16px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:#edf3f5;color:#2a475a}tr:last-child td{border-bottom:1px solid var(--line)}td:first-child{font-weight:600}summary{cursor:pointer;font-weight:600;color:var(--teal);padding:8px 0}details{margin-top:10px;border-top:1px solid var(--line)}details[open] summary{margin-bottom:6px}input[type=checkbox]{accent-color:var(--teal);width:19px;height:19px;flex:none}.tick{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:16px;margin-top:20px;cursor:pointer;font-size:15px;font-weight:600;color:var(--teal)}progress{width:100%;height:9px;accent-color:var(--teal);margin:10px 0 16px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}textarea{display:block;width:100%;font:inherit;line-height:1.65;padding:12px;border:1px solid #b7cacf;border-radius:6px;background:#fbfdfd;color:inherit;resize:vertical}input[type=file]{width:100%;margin:8px 0}#comparison table{white-space:nowrap;font-size:14px}#comparison td:not(:first-child){text-align:right}#comparison td{padding:7px}#msg{font-size:15px;font-weight:600;color:var(--teal)}ol,ul{padding-left:24px}li{margin:5px 0}
+@media(max-width:800px){main{display:block;padding:12px 10px 60px}aside{position:static;padding:4px 5px}nav{display:flex;overflow:auto;white-space:nowrap}aside .actions,aside .sub{display:none}aside a{padding:5px 10px}progress{margin:6px 0}h2{font-size:21px}.facts{grid-template-columns:repeat(2,1fr)}td,th{min-width:74px;padding:7px 6px}td:first-child{min-width:68px}}
+@media print{@page{margin:15mm}html{scroll-padding:0}body{background:white;font-size:10.5pt}main{display:block;padding:0}aside,.bar button,button,input[type=file],.actions{display:none}section,header{margin:0;padding:12px 0;border:0}header,header *, .terminal,.bar,.facts strong,.facts span,header .eyebrow{background:white;color:#142d3e}.terminal{border:1px solid #a8bcc6}.bar{padding:3px 10px}pre{font-size:9pt;padding:7px;line-height:1.4}.terminal,tr,.cue,.warn,h2,h3,.tick{break-inside:avoid}h2,h3,summary{break-after:avoid}details>*{display:block!important}table,#comparison table{font-size:9pt}td,th{padding:5px}.wrap{overflow:visible}textarea{display:none}#printNotes{display:block!important;white-space:pre-wrap}}
+</style></head><body><main><aside><div class="tag">G04　/　实验手册</div><strong id="count">已验收 0 / 7</strong><progress id="progress" value="0" max="7"></progress><nav><a id="nav0" href="#s0">00　任务说明</a><a id="nav1" href="#s1">01　准备终端</a><a id="nav2" href="#s2">02　数据核验</a><a id="nav3" href="#s3">03　单组训练</a><a id="nav4" href="#s4">04　批量训练</a><a id="nav5" href="#s5">05　公开评估</a><a id="nav6" href="#s6">06　配对分析</a><a id="nav7" href="#s7">07　实验记录</a><a id="nav8" href="#help">附录　中断与排错</a></nav><div class="actions"><button onclick="window.print()">打印 / 保存 PDF</button></div><p class="sub" id="savestate">勾选项和笔记仅保存在当前浏览器。完成后请导出记录。</p></aside>
+<article><header><div class="eyebrow">一笔之差　 /　方案二　 /　HASYv2 第 6 折</div><h1>清洗后模型重训任务指导书</h1><p>亲手跑通一组 CNN，核对最佳权重，再完成 21 组实验。最后用同一批测试图回答一个问题——人工改标 7 张、剔除 13 张后，哪些模型的识别结果变了？</p><div class="facts"><div><strong>6,854</strong><span>训练图像</span></div><div><strong>764</strong><span>验证选轮</span></div><div><strong>848</strong><span>公开测试</span></div><div><strong>7 × 3</strong><span>配置 × 种子</span></div></div></header><section id="s0"><div class="eyebrow">开始之前　/　WINDOWS · POWERSHELL · CPU</div><h2>第一次动手，先完成第 01 至 03 步</h2>
+<p>打开 Windows 开始菜单，搜索并启动 <b>PowerShell</b>。每次复制一个深色命令框，粘贴后按回车，等提示符 <code>PS …&gt;</code> 回来再继续。网页只负责展示命令和分析文件，不会替你启动训练。</p>
+<div class="cue"><b>今天的第一个目标</b>　能找到 <code>E2_42</code> 的 20 条训练记录，解释为什么保存的是某一轮权重，并确认 <code>verified = True</code>。这一组计入正式实验。</div>
+<p><b>组员速查</b>　只想看已完成的实验时，直接跳到<a href="#s6">第 06 步</a>，导入仓库的 <code>experiments/clean-v1/results/public/results.json</code>。如需自行重训，从仓库根目录打开 PowerShell，先按 README 安装依赖。训练面板和命令行任选其一，避免同时运行。</p>
+<div class="wrap"><table><tr><th>位置</th><th>这次怎么用</th></tr><tr><td>仓库根目录下的 <code>results/</code></td><td>首轮基线，只读。原训练集有 6,867 张。</td></tr><tr><td><code>workspaces/clean-v1/</code></td><td>第二轮数据和权重。下文用 <code>$w</code> 代表它。</td></tr><tr><td><code>data/handwriting/</code></td><td>80 张独立笔迹留到模型、权重和指标锁定后使用。</td></tr></table></div>
+<p class="sub">正式训练前，核对 v2-126500.png 和 v2-61779.png。两条理由写着两轮都无法辨认，初标实际选了具体符号。若小组确认仍剔除，在实验记录补充说明即可。若处理动作改变，停止使用当前批次，先更新裁定并另建数据版本。</p></section>
+<section id="s1"><div class="eyebrow">01　/　准备终端</div><h2>进入仓库，确认使用哪个 Python</h2>
+<p>运行前请确认当前目录是包含 <code>src</code>、<code>MiniDL</code> 和 <code>data</code> 的仓库根目录。<code>$py</code> 使用当前环境中的 Python 解释器，<code>&amp;</code> 用来执行它。<code>INKMATH_WORKDIR</code> 告诉各脚本该去哪个目录读写。</p>
+<div class="terminal"><div class="bar"><span>PowerShell　/　每次打开新终端时运行</span><button class="copy">复制命令</button></div><pre id="cmd0">if (-not (Test-Path -LiteralPath 'src/train.py')) { throw 'Open PowerShell in the DeepLearning repository first' }
+$py = (Get-Command python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+$env:INKMATH_WORKDIR = Join-Path $PWD 'workspaces\clean-v1'
+$w = $env:INKMATH_WORKDIR
+Get-Location
+$w
+git rev-parse --short HEAD
+&amp; $py -B -c "import sys,numpy,PIL; print(sys.executable,sys.version.split()[0],numpy.__version__,PIL.__version__)"
+&amp; $py -B src/check_math.py</pre></div>
+<p><b>核对输出</b>　路径末尾应为 <code>DeepLearning</code> 与 <code>workspaces\clean-v1</code>。归档重训环境为 Python 3.14.6、NumPy 2.4.6、Pillow 12.3.0，最后应显示 7 个模型的前后向检查通过。E2 行列投影梯度均为 False 是预期行为。</p>
+<div class="warn"><b>每次重新打开 PowerShell 都要重做这一步。</b> 若变量为空，脚本默认读写根目录，可能跳过训练、重写首轮公开报告。不要在 Python 的 <code>&gt;&gt;&gt;</code> 窗口粘贴命令。</div>
+<details><summary>为什么还要记录软件版本？</summary><p>首轮 E2_42 的记录为 Python 3.15.1、NumPy 2.5.5，重训环境与它有差异。统一第二轮环境并记录版本，分析细小差异时注明这一点。若要严格排除环境影响，可另建独立工作区，在同一环境复跑未清洗对照，参见 <a href="https://github.com/Losen-Bear/DeepLearning/blob/8f63e9518451806b8ac2eab95fb4eab9722ace49/docs/reproduction.md">项目复现说明</a>。</p></details>
+<label class="tick"><input type="checkbox">已进入正确目录，7 个模型检查通过</label></section>
+<section id="s2"><div class="eyebrow">02　/　数据核验</div><h2>确认训练用的是清洗副本</h2><p>先运行下面的判断。已有副本时显示 <code>Existing workspace: verify before use</code>。新克隆的仓库没有本地副本时，这段命令才调用清洗程序生成它。</p>
+<div class="terminal"><div class="bar"><span>PowerShell　/　检查工作区是否存在</span><button class="copy">复制命令</button></div><pre id="cmd1">if (-not (Test-Path -LiteralPath $w)) {
+    &amp; $py -B src/clean.py
+} else {
+    Write-Host 'Existing workspace: verify before use'
+}</pre></div>
+<p>接着复制整个检查框，包括开头和结尾的引号。它读取新旧数据，逐项比较验证和测试图像、标签、编号，并核对改标数量。多行粘贴时出现 <code>&gt;&gt;</code> 属于正常现象。</p>
+<div class="terminal"><div class="bar"><span>PowerShell　/　只读检查 · 整段复制</span><button class="copy">复制命令</button></div><pre id="cmd2">@'
+import json, os, hashlib
+from pathlib import Path
+import numpy as np
+w = Path(os.environ['INKMATH_WORKDIR']).resolve()
+assert w == Path('workspaces/clean-v1').resolve()
+meta = json.loads((w/'results/data.json').read_text('utf8'))
+c = meta['cleaning']
+p = w/'data/hasy8/hasy8.npz'
+raw = Path('data/hasy8/hasy8.npz')
+sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()
+assert c['batch'] == 'H6-94F7C3667A'
+assert sha(p) == c['output_sha256'] and sha(raw) == c['source_sha256']
+assert c['decisions_sha256'] == sha(next(Path('data/annotations', c['batch']).glob('G04-*.json')))
+with np.load(raw) as a, np.load(p) as b:
+    for s in ('val','test'):
+        for k in ('id','x','y'):
+            np.testing.assert_array_equal(a[s+'_'+k], b[s+'_'+k], strict=True)
+    sizes = [len(b[s+'_id']) for s in ('train','val','test')]
+    assert sizes == [6854,764,848]
+    old = dict(zip(a['train_id'], a['train_y']))
+    ids = b['train_id']
+    assert len(old) == 6867 and len(set(ids)) == len(ids)
+    assert sum(old[i] != y for i,y in zip(ids,b['train_y'])) == 7
+print('READY', *sizes, '| relabel 7 | drop 13')
+'@ | &amp; $py -B -</pre></div>
+<div class="cue">唯一放行标志为 <b class="mono">READY 6854 764 848 | relabel 7 | drop 13</b>。只有剔除会减少数量，所以 6,867 − 13 = 6,854。7 次改标仍保留图像。</div>
+<p>若出现红字、Traceback 或数量不符，先看<a href="#help">排错表</a>。不要在该目录运行 <code>prepare.py</code>，它会重新生成未清洗数据。</p>
+<label class="tick"><input type="checkbox">已看到 READY，验证集和测试集检查通过</label></section>
+<section id="s3"><div class="eyebrow">03　/　第一次独立训练</div><h2>用 E2 和种子 42 跑完 20 轮</h2>
+<p>E2 是纯 CNN，暂时没有投影特征或平移增强。用一个进程跑它，最容易看懂输出。把电脑接上电源，避免训练时自动睡眠。</p>
+<div class="terminal"><div class="bar"><span>PowerShell　/　正式训练 · 单组</span><button class="copy">复制命令</button></div><pre id="cmd3">if ($env:INKMATH_WORKDIR -ne (Join-Path $PWD 'workspaces\clean-v1')) { throw 'Repeat step 01' }
+&amp; $py -B src/train.py --codes E2 --seeds 42 --workers 1</pre></div>
+<h3>读懂终端里的一行</h3>
+<p>下面从<b>首轮历史日志</b>还原一行作为示例。你的数值可以不同。</p>
+<div class="wrap"><table><tr><th>E2</th><th>42</th><th>1</th><th>0.9112</th><th>13.312</th></tr><tr><td>模型编号</td><td>随机种子</td><td>当前轮次</td><td>验证集宏 F1</td><td>累计秒数</td></tr></table></div>
+<p>每轮把 6,854 张训练图打乱，以 64 张为一批，合计 108 批，末批 6 张。模型计算交叉熵、反向传播并用 Adam 更新参数。每轮结束后，在 764 张验证图上计算八类 F1 的平均值。训练时不使用公开测试图。</p>
+<h3>出现第 20 轮后，等程序退出再检查</h3>
+<div class="terminal"><div class="bar"><span>PowerShell　/　验收 E2_42</span><button class="copy">复制命令</button></div><pre id="cmd4">$run = Join-Path $w 'results\runs\E2_42'
+Get-ChildItem -LiteralPath $run -Name
+$cfg = Get-Content "$run\config.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$cfg | Select-Object code,seed,train_size,val_size,epochs,best_epoch,best_val_f1,verified | Format-List
+$h = Get-Content "$run\history.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$h.Count
+$h | Where-Object { $_.epoch -in @(1,$cfg.best_epoch,20) } | Format-Table epoch,train_loss,train_acc,val_loss,val_f1,seconds</pre></div>
+<ul><li><code>config.json</code> 应显示 E2、42、6854、764、20 和 <b>verified = True</b>。最后一项说明程序已重新加载最佳权重并核对验证结果。</li><li><code>history.json</code> 应有 20 条记录。表格只显示第 1 轮、最佳轮和第 20 轮，重合时只显示两行。</li><li><code>best.npz</code> 保存验证宏 F1 最高的权重。并列时选验证损失更低的一轮，两者都相同时沿用更早的一轮。</li></ul>
+<div class="q"><b>动手题</b>　记下自己的 best_epoch 和 best_val_f1。若第 20 轮训练损失更低，但验证宏 F1 下降，你会交哪一轮的权重？</div>
+<details><summary>看一个真实例子</summary><p>首轮 E2_42 的最佳轮是第 12 轮，验证宏 F1 约为 98.66%。应交按验证规则保存的 best.npz。训练损失衡量拟合训练图的程度，无法代替在未参与更新的验证图上的表现。第二轮不要求复现第 12 轮。</p></details>
+<label class="tick"><input type="checkbox">E2_42 已通过回读检查，能解释最佳轮的选择</label></section><section id="s4"><div class="eyebrow">04　/　批量训练</div><h2>保留已通过的 E2_42，补齐其余 20 组</h2>
+<p>所有配置都跑种子 <b>42、137、2026</b>，每组 20 轮，批量 64，学习率 0.001，MiniDL Adam，交叉熵损失。每组从头初始化，不加载首轮权重。相同种子便于配对，数据量变化仍会改变每批样本的组成。</p>
+<table><tr><th>编号</th><th>输入或结构</th><th>用哪组回答什么问题</th></tr>
+<tr><td>E1</td><td>MLP</td><td>展平 24 × 24 图像，作为基础对照。</td></tr>
+<tr><td>E2</td><td>CNN</td><td>对比 E1，观察卷积结构的作用。</td></tr>
+<tr><td>E3</td><td>CNN + 行投影</td><td>对比 E2，加入每一行的平均笔迹强度。</td></tr>
+<tr><td>E4</td><td>CNN + 列投影</td><td>对比 E2，加入每一列的平均笔迹强度。</td></tr>
+<tr><td>E5</td><td>CNN + 双投影</td><td>对比 E2，观察两种投影一起使用的效果。</td></tr>
+<tr><td>E6</td><td>双投影 + 平移</td><td>对比 E5，观察训练时随机平移的作用。</td></tr>
+<tr><td>C1</td><td>CNN + 平移</td><td>对比 E2 看平移，对比 E6 看相同增强下的投影贡献。C1 是追加的探索性对照。</td></tr></table>
+<div class="terminal"><div class="bar"><span>PowerShell　/　正式训练 · 两进程</span><button class="copy">复制命令</button></div><pre id="cmd5">if ($env:INKMATH_WORKDIR -ne (Join-Path $PWD 'workspaces\clean-v1')) { throw 'Repeat step 01' }
+&amp; $py -B src/train.py --workers 2</pre></div>
+<p>这里建议从两个进程开始，内存紧张就把末尾的 2 改成 1，资源足够可改成 4。并行时日志会交错，按开头的编号和种子区分。只启动一次，等所有子进程退出。训练脚本仅按目录中的 verified 标记跳过已完成组，因此还需检查数据和代码来源。</p>
+<details><summary>如何判断大概要等多久？</summary><p>用第 03 步 history 中第 20 轮的累计秒数 T 粗估。剩下 17 组 CNN 和 3 组 MLP，两进程下仅 CNN 理想耗时约 17 × T ÷ 2 秒。实际时间还受进程竞争、散热、增强和 MLP 耗时影响。</p></details>
+<h3>检查 21 组，避免只数文件夹</h3><p>完整复制下面的只读检查。它逐组验证种子、输入文件摘要、训练脚本、超参数、20 条日志、最佳轮和权重文件。若报错，先记下最后出现的组名。</p>
+<div class="terminal"><div class="bar"><span>PowerShell　/　只读检查 · 全部 21 组</span><button class="copy">复制命令</button></div><pre id="cmd6">@'
+import os, json, hashlib
+from pathlib import Path
+w = Path(os.environ['INKMATH_WORKDIR']).resolve()
+assert w == Path('workspaces/clean-v1').resolve()
+sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()
+data = sha(w/'data/hasy8/hasy8.npz')
+source = sha(Path('src/train.py'))
+read = lambda f: json.loads(f.read_text('utf8'))
+assert data == read(w/'results/data.json')['cleaning']['output_sha256']
+for code in 'E1 E2 E3 E4 E5 E6 C1'.split():
+    for seed in [42,137,2026]:
+        d = w/'results/runs'/f'{code}_{seed}'
+        c = read(d/'config.json')
+        assert c.get('verified') and (d/'best.npz').is_file(), d
+        assert (c['code'],c['seed'],c['train_size'],c['val_size']) == (code,seed,6854,764), d
+        assert (c['epochs'],c['batch'],c['lr'],c['optimizer']) == (20,64,.001,'MiniDL Adam'), d
+        assert c['input_sha256'] == data and c['train_sha256'] == source, d
+        log = read(d/'history.json')
+        assert [r['epoch'] for r in log] == list(range(1,21)), d
+        assert max(log,key=lambda r:(r['val_f1'],-r['val_loss']))['epoch'] == c['best_epoch'], d
+        print(d.name, 'OK', 'best epoch', c['best_epoch'])
+print('READY 21/21')
+'@ | &amp; $py -B -</pre></div>
+<label class="tick"><input type="checkbox">检查末行出现 READY 21/21，未混入首轮结果</label></section>
+<section id="s5"><div class="eyebrow">05　/　公开评估</div><h2>用同样的 848 张图检查全部权重</h2>
+<p>先固定模型和选轮规则。主指标建议看宏 F1，同时报告准确率和四对混淆数。下方先生成 21 组逐图预测与汇总，再由审计程序独立加载权重、重算指标并逐张核对。</p>
+<div class="terminal"><div class="bar"><span>PowerShell　/　生成公开结果并审计</span><button class="copy">复制命令</button></div><pre id="cmd7">if ($env:INKMATH_WORKDIR -ne (Join-Path $PWD 'workspaces\clean-v1')) { throw 'Repeat step 01' }
+&amp; $py -B src/evaluate.py
+if ($LASTEXITCODE -eq 0) { &amp; $py -B src/audit.py }</pre></div>
+<div class="cue"><b>验收末行</b>　<code>8466 images, 21 runs.</code><br>8,466 = 6,854 + 764 + 848。它是审计覆盖的公开图总数，每组准确率的分母仍为 848。若看到 8,479，说明查到的是首轮数据。</div>
+<div class="terminal"><div class="bar"><span>PowerShell　/　查看汇总和文件夹</span><button class="copy">复制命令</button></div><pre id="cmd8">$pub = Join-Path $w 'results\public'
+Import-Csv "$pub\summary.csv" -Encoding UTF8 | Format-Table -AutoSize
+Invoke-Item -LiteralPath $pub</pre></div>
+<table><tr><th>新结果目录里的文件</th><th>检查重点</th></tr><tr><td><code>summary.csv</code></td><td>7 行配置。平均验证宏 F1 用于观察验证表现，平均宏 F1 来自公开测试集。</td></tr><tr><td><code>results.json</code></td><td>每个种子的指标、混淆矩阵和四对错误数。下一步选择这份。</td></tr><tr><td><code>E2_42.csv</code> 等 21 份</td><td>每份 848 条预测，按 id 对照同一张图在清洗前后的变化。</td></tr></table>
+<div class="warn">本阶段不加 <code>--external</code>。公开测试结果用于报告和误差分析，不用来回头挑种子、改训练轮数或挑权重。</div>
+<label class="tick"><input type="checkbox">审计通过 8466 / 21，已找到清洗后的公开报告</label></section>
+<section id="s6"><div class="eyebrow">06　/　配对分析</div><h2>哪些模型受清洗影响最大？</h2>
+<p>本页内置仓库 8f63e95 的 21 组首轮指标。仅在第 05 步审计通过后，选择刚才打开目录里的 <b>results.json</b>。文件在浏览器本地读取，不会上传。重开页面需要重新选择。</p>
+<div class="cue"><code>workspaces\clean-v1\results\public\results.json</code><input aria-label="导入清洗后的公开测试结果" type="file" accept=".json,application/json" id="file"><div id="msg" role="status">尚未导入。下表仅显示首轮结果。</div></div>
+<div id="comparison" class="wrap"></div>
+<div class="actions"><button id="csv" disabled>导出 21 组配对 CSV</button></div>
+<p class="sub">表内均值和样本标准差按三个种子计算。变化量为清洗后减清洗前，单位为百分点。每对符号的错误数只统计两个方向的相互误判，正值表示错误变多。</p>
+<h3>自己动手核对一组</h3>
+<ol><li>打开两版 <code>public/E2_42.csv</code>，按 id 对齐，检查 label 一致。分别统计原来错而现在对的张数 A、原来对而现在错的张数 B。</li><li>首轮 E2_42 答对 827 张。若举例 A = 4、B = 2，则新准确率是 829 ÷ 848，提升 2 ÷ 848 × 100 ≈ 0.236 个百分点。这里的 A、B 仅供演算，实际值以你的预测为准。</li><li>再看另外两个种子。若同一模型的变化有正有负，写明方向不一致。三个种子重用同一批图，独立测试样本仍是 848 张。</li></ol>
+<details><summary>准确率提高，宏 F1 反而下降，该怎么解释？</summary><p>准确率统计所有图中答对的比例。宏 F1 先按每类计算 2TP ÷ (2TP + FP + FN)，再对 8 类等权平均。数量较多的类多答对几张，少数类却错得更多，就可能出现两项指标方向不同。打开 results.json，核对每类 f1 和 cm。矩阵的行是真实类别，列是预测类别，次序为 ∈、∉、⊂、⊆、⊃、⊇、∃、∄。</p></details>
+<p><b>写结论时分开两种比较。</b> 清洗效果看同一配置、同一种子跨版本的差值。模型贡献看同一数据版本内 E6 与 C1、E6 与 E5 等配对。只改动了 20 / 6,867 ≈ 0.29% 的训练样本，结果持平或下降也要保留。</p>
+<label class="tick"><input type="checkbox">已导出配对表，手工核对一组并记录变化方向</label></section>
+<section id="s7"><div class="eyebrow">07　/　实验记录</div><h2>保存可复查的实验记录</h2>
+<p>写下你实际观察到的结果。工作区默认被 Git 忽略，单纯推送仓库不会备份新权重。将 <code>workspaces/clean-v1</code> 完整复制到自己的实验备份目录，并一并保存配对 CSV 和下方记录。</p>
+<textarea aria-label="实验记录" id="notes" rows="13">日期 / 操作者：
+仓库版本 / Python / NumPy：
+两条剔除理由核对结论：
+清洗批次 H6-94F7C3667A，训练 / 验证 / 测试：
+E2_42 最佳轮 / 最佳验证宏 F1 / 第 20 轮验证宏 F1：
+21 组验收情况 / 审计末行：
+E2_42 改对 A 张 / 改错 B 张 / 准确率变化：
+变化最明显的配置及三个种子的宏 F1 差值：
+E6 对 C1、E6 对 E5 的观察：
+哪对符号互判最多？举一个样本 id：
+环境差异、异常与结论边界：
+锁定的权重、指标和备份位置：</textarea>
+<div id="printNotes" hidden></div><div class="actions"><button id="download">导出我的实验记录 TXT</button></div>
+<div class="cue"><b>本次任务到这里结束。</b> 备份 21 组最佳权重及各自配置、日志，保留公开预测和训练数据摘要。小组确认权重清单与评价方案后，下一阶段再做 80 张真实笔迹独立外测，按书写人报告正确数和分母。</div>
+<label class="tick"><input type="checkbox">工作区、配对表与实验记录已备份，外测仍保留</label></section><section id="help"><div class="eyebrow">附录　/　故障处理</div><h2>中途出错时，从哪里继续？</h2>
+<table><tr><th>现象</th><th>处理步骤</th></tr>
+<tr><td>Python 找不到或缺包</td><td>重新执行 01，确认使用自己的 Python 3.10+ 环境，按仓库 requirements.txt 配置依赖。切勿粘贴进 cmd 或 Python 交互窗口。</td></tr>
+<tr><td>检查代码一直显示 &gt;&gt;</td><td>按 Ctrl+C 取消尚未提交的多行输入，重新完整复制。末尾的单引号和 @ 需要顶格。如果已启动训练，不要用 Ctrl+C 试探进度。</td></tr>
+<tr><td>clean.py 提示目录已存在</td><td>已有副本时直接做 02 的只读检查。若文件残缺，先关闭相关进程并保留原目录备份，用一个全新的工作目录重新清洗，同时修改命令中所有 clean-v1 路径。</td></tr>
+<tr><td>启动后立刻结束</td><td>若该组已 verified，脚本会跳过。先确认 $w 和 $env:INKMATH_WORKDIR 一致，再读 config.json，训练数应为 6854。不要删除首轮归档。</td></tr>
+<tr><td>内存不足或电脑卡顿</td><td>等进程退出，检查未完成组，将 workers 改为 1。保持 batch、epoch 和学习率不变。</td></tr>
+<tr><td>provenance 或哈希不符</td><td>核对工作区、训练脚本与输入文件版本。不要手改 config.json 或 verified 绕过检查。若中途改过数据或脚本，另建版本再训练。</td></tr>
+<tr><td>没有 public/results.json</td><td>21 组全部通过后先运行 evaluate.py，再运行 audit.py。只跑一组无法生成完整报告。</td></tr></table>
+<details><summary>出现 Check unfinished run 时，如何只重跑这一组？</summary>
+<p>先确认所有训练进程已退出。脚本没有按轮续训功能。以下示例只适用于报错目录为 <b>E2_42</b> 且 config.json 可读的情况。其他组先手动修改第二行的组名。命令把该组移到工作区的 unfinished 目录，保留原文件。若目录名不符或配置损坏，先用资源管理器确认该组确实残缺，再单独移出 runs 备份。</p>
+<div class="terminal"><div class="bar"><span>PowerShell　/　仅在确认训练中断后使用</span><button class="copy">复制命令</button></div><pre id="cmd9">if ($w -ne (Join-Path $PWD 'workspaces\clean-v1')) { throw 'Repeat step 01' }
+$name = 'E2_42'
+$src = Join-Path $w "results\runs\$name"
+$target = Join-Path $w ("unfinished\" + $name + '-' + (Get-Date -Format yyyyMMdd-HHmmss))
+if ($name -notmatch '^(E[1-6]|C1)_(42|137|2026)$') { throw 'Check run name' }
+$c = Get-Content "$src\config.json" -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+if ($c.verified) { throw 'Already verified' }
+New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
+Move-Item -LiteralPath $src -Destination $target -ErrorAction Stop
+$target</pre></div>
+<p>重新执行第 04 步批量命令，已完成组会跳过，被移出的组从第 1 轮重新训练。若只做到第 03 步，就重跑 E2_42 单组命令。切勿移动仍在写入或已验证的目录。</p></details>
+<p class="sub">实验依据　<a href="https://github.com/Losen-Bear/DeepLearning/blob/8f63e9518451806b8ac2eab95fb4eab9722ace49/src/train.py">训练与选轮</a> · <a href="https://github.com/Losen-Bear/DeepLearning/blob/8f63e9518451806b8ac2eab95fb4eab9722ace49/src/evaluate.py">评估</a> · <a href="https://github.com/Losen-Bear/DeepLearning/blob/8f63e9518451806b8ac2eab95fb4eab9722ace49/src/audit.py">审计</a> · <a href="https://github.com/Losen-Bear/DeepLearning/blob/8f63e9518451806b8ac2eab95fb4eab9722ace49/results/public/results.json">首轮原始指标</a></p></section></article></main><script>const base={"E1":[{"n":848,"correct":805,"accuracy":0.9492924528301887,"macro_f1":0.9348472506559228,"pair_errors":[7,5,4,6],"seed":42},{"n":848,"correct":812,"accuracy":0.9575471698113207,"macro_f1":0.9446603322315759,"pair_errors":[7,6,2,6],"seed":137},{"n":848,"correct":807,"accuracy":0.9516509433962265,"macro_f1":0.938272883459665,"pair_errors":[8,5,3,6],"seed":2026}],"E2":[{"n":848,"correct":827,"accuracy":0.9752358490566038,"macro_f1":0.9608505591107928,"pair_errors":[0,6,2,4],"seed":42},{"n":848,"correct":824,"accuracy":0.9716981132075472,"macro_f1":0.9609676981786256,"pair_errors":[1,3,2,5],"seed":137},{"n":848,"correct":827,"accuracy":0.9752358490566038,"macro_f1":0.9617684476921327,"pair_errors":[1,4,3,4],"seed":2026}],"E3":[{"n":848,"correct":827,"accuracy":0.9752358490566038,"macro_f1":0.9618045503396955,"pair_errors":[2,6,2,4],"seed":42},{"n":848,"correct":828,"accuracy":0.9764150943396226,"macro_f1":0.9635269200294487,"pair_errors":[0,2,3,4],"seed":137},{"n":848,"correct":827,"accuracy":0.9752358490566038,"macro_f1":0.9624845613496704,"pair_errors":[1,4,2,5],"seed":2026}],"E4":[{"n":848,"correct":827,"accuracy":0.9752358490566038,"macro_f1":0.9634347942894709,"pair_errors":[2,5,2,3],"seed":42},{"n":848,"correct":822,"accuracy":0.9693396226415094,"macro_f1":0.9567585715916864,"pair_errors":[2,7,3,5],"seed":137},{"n":848,"correct":825,"accuracy":0.972877358490566,"macro_f1":0.9603294865365022,"pair_errors":[2,3,3,4],"seed":2026}],"E5":[{"n":848,"correct":824,"accuracy":0.9716981132075472,"macro_f1":0.958140731746297,"pair_errors":[2,5,2,4],"seed":42},{"n":848,"correct":825,"accuracy":0.972877358490566,"macro_f1":0.9599855104562871,"pair_errors":[0,5,3,4],"seed":137},{"n":848,"correct":826,"accuracy":0.9740566037735849,"macro_f1":0.9590502364408495,"pair_errors":[0,4,2,5],"seed":2026}],"E6":[{"n":848,"correct":828,"accuracy":0.9764150943396226,"macro_f1":0.9649107432442726,"pair_errors":[0,4,2,4],"seed":42},{"n":848,"correct":825,"accuracy":0.972877358490566,"macro_f1":0.9616833855168064,"pair_errors":[0,4,3,4],"seed":137},{"n":848,"correct":830,"accuracy":0.9787735849056604,"macro_f1":0.9647181807688886,"pair_errors":[0,4,3,4],"seed":2026}],"C1":[{"n":848,"correct":829,"accuracy":0.9775943396226415,"macro_f1":0.9662853631856352,"pair_errors":[1,2,3,4],"seed":42},{"n":848,"correct":825,"accuracy":0.972877358490566,"macro_f1":0.963053642922518,"pair_errors":[0,6,2,3],"seed":137},{"n":848,"correct":828,"accuracy":0.9764150943396226,"macro_f1":0.9638504154962455,"pair_errors":[0,3,2,4],"seed":2026}]},codes=Object.keys(base), seeds=[42,137,2026];
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length, sd=a=>Math.sqrt(a.reduce((s,x)=>s+(x-mean(a))**2,0)/(a.length-1));
+const pct=x=>(100*x).toFixed(3), sign=x=>(x>0?'+':'')+pct(x);
+function calculate(d){
+ let rows=[],same=true;
+ for(let k of codes){
+   let t=d[k]?.runs;
+   if(!Array.isArray(t)||t.length!==3)throw Error(k+' 缺少三次运行');
+   for(let seed of seeds){
+     let a=base[k].find(r=>r.seed===seed),b=t.find(r=>r.seed===seed);
+     if(!b||b.n!==848||!Number.isInteger(b.correct)||![b.accuracy,b.macro_f1].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||Math.abs(b.correct/848-b.accuracy)>1e-10||!Array.isArray(b.pair_errors)||b.pair_errors.length!==4||!b.pair_errors.every(n=>Number.isInteger(n)&&n>=0&&n<=848))throw Error(k+'_'+seed+' 的公开测试记录不符合预期');
+     if(b.macro_f1!==a.macro_f1||b.correct!==a.correct||b.pair_errors.some((x,i)=>x!==a.pair_errors[i]))same=false;
+     rows.push({k,seed,a,b,da:b.accuracy-a.accuracy,df:b.macro_f1-a.macro_f1,dp:b.pair_errors.map((n,j)=>n-a.pair_errors[j])})
+   }
+ }
+ return {rows,same}
+}
+function table(headers,rows){return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function show(rows){
+ let before=codes.map(k=>[k,...['accuracy','macro_f1'].map(m=>pct(mean(base[k].map(x=>x[m])))+' ± '+pct(sd(base[k].map(x=>x[m]))))]);
+ if(!rows){$('comparison').innerHTML=table(['首轮','准确率 %','宏 F1 %'],before);return}
+ let agg=codes.map(k=>{let r=rows.filter(u=>u.k===k),f=r.map(u=>u.b.macro_f1),a=r.map(u=>u.b.accuracy);
+ return [k,pct(mean(a))+' ± '+pct(sd(a)),sign(mean(r.map(u=>u.da))),pct(mean(f))+' ± '+pct(sd(f)),sign(mean(r.map(u=>u.df))),r.filter(u=>u.df>0).length+'/3']});
+ $('comparison').innerHTML=table(['配置','重训准确率 %','Δ 准确率','重训宏 F1 %','Δ 宏 F1','F1 上升'],agg)+'<details><summary>查看 21 组明细与四对符号互判数变化</summary>'+table(['编号','Δ 准确率','Δ 宏 F1','∈/∉','⊂/⊆','⊃/⊇','∃/∄'],rows.map(r=>[r.k+'_'+r.seed,sign(r.da),sign(r.df),...r.dp]))+'</details><details><summary>回看首轮均值和标准差</summary>'+table(['首轮','准确率 %','宏 F1 %'],before)+'</details>'
+}
+function toCSV(rows){
+ return ['编号,种子,首轮正确数,重训正确数,首轮准确率%,重训准确率%,准确率差值(百分点),首轮宏F1%,重训宏F1%,宏F1差值(百分点),∈∉互判数变化,⊂⊆互判数变化,⊃⊇互判数变化,∃∄互判数变化',...rows.map(({k,seed,a,b,da,df,dp})=>[k,seed,a.correct,b.correct,...[a.accuracy,b.accuracy,da,a.macro_f1,b.macro_f1,df].map(x=>(100*x).toFixed(6)),...dp].join(','))].join('\r\n')
+}
+function download(name,s,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+s],{type:type+';charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+show(null);
+$('file').onchange=async e=>{
+ let file=e.target.files[0];$('csv').disabled=true;show(null);$('msg').textContent='请选择清洗后的公开 results.json。';if(!file)return;
+ try{if(file.size>5e6)throw Error('文件过大，请确认文件名');let {rows,same}=calculate(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+ if(e.target.files[0]!==file)return;
+ if(same){$('msg').textContent='全部指标与首轮相同。请核对是否误选了根目录的首轮文件。若确已核对为第二轮，差值均为零。';}
+ else {$('msg').textContent='已匹配 21 组。请确认来源为已通过审计的 clean-v1，结果文件本身没有训练集版本标记。'}
+ show(rows);$('csv').disabled=false;$('csv').onclick=()=>download('G04-清洗前后21组配对.csv',toCSV(rows),'text/csv')
+ }catch(err){$('msg').textContent='未导入。请确认选择了第二轮公开结果。'+String(err.message).slice(0,90)}
+};
+all('.copy').forEach(btn=>btn.onclick=async()=>{let p=btn.parentElement.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);btn.textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents(p);let s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='已选中，请按 Ctrl+C'}setTimeout(()=>btn.textContent='复制命令',3000)});
+const checks=all('.tick input'), key='g04-guide-8f63e95-v1';
+try{let s=JSON.parse(localStorage.getItem(key)||'{}');if(typeof s.notes==='string')$('notes').value=s.notes;checks.forEach((x,i)=>x.checked=!!s.checks?.[i])}catch{}
+function update(){
+ let n=checks.filter(x=>x.checked).length;$('count').textContent='已验收 '+n+' / 7';$('progress').value=n;
+ checks.forEach((x,i)=>$('nav'+(i+1)).classList.toggle('done',x.checked));
+ $('printNotes').textContent=$('notes').value;
+ try{localStorage.setItem(key,JSON.stringify({notes:$('notes').value,checks:checks.map(x=>x.checked)}))}catch{$('savestate').textContent='本地存储不可用。关闭前请导出实验记录。'}
+}
+checks.forEach(x=>x.onchange=update);$('notes').oninput=update;update();
+$('download').onclick=()=>download('G04-我的重训记录.txt','G04 · 清洗后模型重训\n'+checks.map(x=>(x.checked?'[已验收] ':'[待完成] ')+x.parentElement.textContent.trim()).join('\n')+'\n\n'+$('notes').value,'text/plain');
+function active(){let ids=all('section').filter(x=>x.getBoundingClientRect().top<120);let id=ids.length?ids[ids.length-1].id:'s0';all('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))}
+window.addEventListener('scroll',active,{passive:true});active();
+let openBefore=[];window.addEventListener('beforeprint',()=>{openBefore=all('details:not([open])');openBefore.forEach(x=>x.open=true)});window.addEventListener('afterprint',()=>openBefore.forEach(x=>x.open=false));</script></body></html>

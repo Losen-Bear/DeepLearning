@@ -1,0 +1,130 @@
+{
+  "source": "https://zenodo.org/records/259444/files/HASYv2.tar.bz2?download=1",
+  "md5": "fddf23f36e24b5236f6b3a0880c778e3",
+  "labels": [
+    "∈",
+    "∉",
+    "⊂",
+    "⊆",
+    "⊃",
+    "⊇",
+    "∃",
+    "∄"
+  ],
+  "fold": 6,
+  "original": {
+    "test": 848,
+    "train": 7631
+  },
+  "counts": {
+    "train": [
+      1854,
+      1051,
+      624,
+      1276,
+      334,
+      327,
+      1137,
+      251
+    ],
+    "val": [
+      207,
+      118,
+      70,
+      142,
+      37,
+      36,
+      126,
+      28
+    ],
+    "test": [
+      230,
+      131,
+      77,
+      158,
+      41,
+      40,
+      140,
+      31
+    ]
+  },
+  "totals": {
+    "train": 6854,
+    "val": 764,
+    "test": 848
+  },
+  "removed": [
+    [
+      "v2-126036.png",
+      "manual_drop"
+    ],
+    [
+      "v2-126500.png",
+      "manual_drop"
+    ],
+    [
+      "v2-127587.png",
+      "manual_drop"
+    ],
+    [
+      "v2-12493.png",
+      "manual_drop"
+    ],
+    [
+      "v2-125502.png",
+      "manual_drop"
+    ],
+    [
+      "v2-128096.png",
+      "manual_drop"
+    ],
+    [
+      "v2-129032.png",
+      "manual_drop"
+    ],
+    [
+      "v2-62775.png",
+      "manual_drop"
+    ],
+    [
+      "v2-12278.png",
+      "manual_drop"
+    ],
+    [
+      "v2-128434.png",
+      "manual_drop"
+    ],
+    [
+      "v2-127495.png",
+      "manual_drop"
+    ],
+    [
+      "v2-127666.png",
+      "manual_drop"
+    ],
+    [
+      "v2-61779.png",
+      "manual_drop"
+    ]
+  ],
+  "seed": 20261226,
+  "cleaning": {
+    "batch": "H6-94F7C3667A",
+    "decisions_sha256": "f897e164237f0818cb63e3831678e75b1ac35059694829ba0f5708b19e499633",
+    "source_sha256": "2c619960b12031ab25e55d6f83f3576bc0713adc2a38e1cf21b432e4c3824828",
+    "summary": {
+      "total": 800,
+      "agree": 772,
+      "rate": "96.50%",
+      "unclear": 15,
+      "other": 13,
+      "diff": 28,
+      "reviewed": 28,
+      "keep": 780,
+      "relabel": 7,
+      "drop": 13,
+      "pending": 0
+    },
+    "output_sha256": "2030cfb0d35354dda695109a8612dd00efb1450e63a7348b8670001813232650"
+  }
+}

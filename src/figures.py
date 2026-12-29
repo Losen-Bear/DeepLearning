@@ -77,7 +77,10 @@ def errors(key):
     panel(rows,5,"全部误例")
     if key=="E6":
         chosen=["126394","62889","63798","129588","130572","130573"]
-        panel([next(r for r in rows if r["id"]==f"v2-{i}.png") for i in chosen],6,"误例选读")
+        indexed={r["id"]:r for r in rows}
+        selected=[indexed[f"v2-{i}.png"] for i in chosen if f"v2-{i}.png" in indexed]
+        if len(selected)==len(chosen):
+            panel(selected,6,"误例选读")
 
 def projections():
     with np.load(DATA/"hasy8.npz",allow_pickle=False) as f:
@@ -94,9 +97,34 @@ def projections():
         ax.set_title(SYMS[j],fontproperties=sym,pad=0)
     fig.subplots_adjust(wspace=.11)
     export(fig,"行列投影示意")
+def changes():
+    with (OUT/"paired.csv").open(encoding="utf-8-sig") as f:
+        rows=list(csv.DictReader(f))
+    fig,ax=plt.subplots(figsize=(9.1,3.8))
+    codes=list(data)
+    for j,code in enumerate(codes):
+        group=[row for row in rows if row["配置"]==code]
+        values=[float(row["宏F1差值(百分点)"]) for row in group]
+        ax.plot([min(values),max(values)],[j,j],lw=2,color="#BFD0D1",zorder=1)
+        for row,value,color,mark in zip(group,values,[BLUE,TEAL,RED],["o","s","^"],strict=True):
+            ax.scatter(value,j,s=46,color=color,marker=mark,label=row["种子"] if j==0 else None,zorder=3)
+        ax.text(.53,j,f"{np.mean(values):+.3f}",ha="right",va="center",weight="bold")
+    ax.set_yticks(range(len(codes)),codes)
+    ax.set_ylim(len(codes)-.5,-.7)
+    ax.axvline(0,color=INK,lw=.9,ls="--")
+    ax.set_xlim(-1.75,.57)
+    ax.set_xticks([-1.6,-1.2,-.8,-.4,0,.4])
+    ax.grid(axis="x",color="#E3EBEA",zorder=0)
+    ax.set_title("公开测试集宏 F1 变化    /    清洗后减首轮，单位为百分点",loc="left",weight="bold",pad=20)
+    ax.legend(frameon=False,ncol=3,loc="lower right",bbox_to_anchor=(1,1.025),fontsize=9,columnspacing=.85,handletextpad=.3)
+    ax.text(.53,-.6,"均值",ha="right",va="center",fontsize=9)
+    export(fig,"配对变化")
+
+
 if __name__=="__main__":
     for key in data:linecharts(key)
-    for key in ["E2","E6","C1"]:
+    for key in data:
         matrix(key);errors(key)
     projections()
+    if (OUT/"paired.csv").exists():changes()
 

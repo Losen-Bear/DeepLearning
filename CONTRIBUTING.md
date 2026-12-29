@@ -9,6 +9,7 @@ python -m pip install -r requirements.txt pytest
 python -B -m pytest -q tests
 python -B src/check_math.py
 python -B src/audit.py
+python -B src/verify_clean.py
 cd MiniDL
 python -B -m pytest -q tests/groups tests/integration
 ```
