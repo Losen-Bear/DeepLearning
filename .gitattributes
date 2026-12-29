@@ -21,3 +21,8 @@ docs/atlas/*.csv -text whitespace=cr-at-eol
 docs/atlas/index.html text eol=lf
 docs/atlas/SHA256SUMS text eol=lf
 tools/atlas-template.html text eol=lf
+
+# The signed-off external report must round-trip byte for byte across platforms.
+experiments/external-v1/*.json -text whitespace=cr-at-eol
+experiments/external-v1/outputs/** -text whitespace=cr-at-eol
+experiments/external-v1/outputs/figures/**/*.svg binary linguist-generated=true

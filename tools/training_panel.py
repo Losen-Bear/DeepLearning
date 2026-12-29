@@ -1,4 +1,4 @@
-"""G04 desktop monitor. Invokes the existing CLI, never imports external-test data."""
+"""G04 desktop monitor. Only the separate holdout viewer reads handwriting."""
 from pathlib import Path
 import hashlib
 import json
@@ -228,6 +228,8 @@ class App:
             return b
         header=frame(root,NAVY,fill='x')
         text(header,'G04    /    清洗后模型重训',15,'white',True,side='left',padx=18,pady=13)
+        self.external=button(header,'真实笔迹外测',self.open_external,True)
+        self.viewer=None
         text(header,self.count,11,'#90ebd6',True,side='right',padx=19)
         text(header,'训练 6,854    ·    验证 764    ·    公开测试 848',10,'#d4e4e9',side='right')
         controls=frame(root,fill='x',padx=14,pady=(12,0))
@@ -296,6 +298,7 @@ class App:
         enable(self.go,idle and self.states.get(self.job)=='待训练')
         enable(self.batch,idle and '待训练' in self.states.values() and all(s in ('待训练','已验证') for s in self.states.values()))
         enable(self.evaluate,idle and n==21)
+        enable(self.external,idle)
         enable(self.pause,self.busy=='many' and not self.stop.is_set())
         enable(self.demo,not self.busy)
         self.demo.configure(text='退出回放' if self.replay is not None else '回放首轮')
@@ -362,6 +365,21 @@ class App:
     def open_folder(self):
         os.startfile(str(OUT if OUT.exists() else ROOT))
 
+    def open_external(self):
+        if self.busy or self.replay is not None:
+            return
+        from external_panel import Panel
+        child=tk.Toplevel(self.root)
+        child.transient(self.root)
+        try:
+            self.viewer=Panel(child)
+            child.grab_set()
+            self.root.wait_window(child)
+        finally:
+            self.viewer=None
+            if child.winfo_exists():
+                child.destroy()
+
     def begin(self,mode):
         if self.busy or self.replay is not None:return
         self.refresh()
@@ -423,6 +441,9 @@ class App:
                 self.info.set(f"{self.job}   ·   已记录 {len(self.logrows)} 轮   ·   训练累计 {self.logrows[-1]['seconds']:.1f} 秒")
 
     def close(self):
+        if self.viewer is not None:
+            self.viewer.win.lift()
+            return
         if self.busy:
             if self.busy=='many' and not self.stop.is_set():
                 if messagebox.askyesno('训练仍在运行','要在本组完成后暂停吗？请等当前组通过验证后再关闭。',parent=self.root):
