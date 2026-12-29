@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="380" viewBox="0 0 1120 380" role="img" aria-labelledby="title desc">
+<title id="title">E2_42 首轮训练中损失与验证宏 F1 的变化</title>
+<desc id="desc">基础 CNN，随机种子 42。训练损失从第 12 轮的 0.0694 降到第 20 轮的 0.0387，验证宏 F1 从最高值 98.66% 降至 97.73%。</desc>
+<!-- Source: results/runs/E2_42/history.json (epochs 1 to 20). -->
+<rect x="1" y="1" width="1118" height="378" rx="16" stroke="#d8e3e7" fill="#fff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183749">
+<text x="32" y="39" font-size="23" font-weight="700" text-anchor="start" fill="#183749">E2_42   /   首轮训练</text>
+<text x="1088" y="38" font-size="17" font-weight="400" text-anchor="end" fill="#476170">基础 CNN    ·    种子 42    ·    20 轮</text>
+<line x1="32" y1="59" x2="1088" y2="59" stroke="#dfe8eb" />
+<line x1="558" y1="81" x2="558" y2="349" stroke="#dfe8eb" />
+<line x1="77" y1="95" x2="103" y2="95" stroke="#3266bd" stroke-width="4"/>
+<text x="111" y="101" font-size="18" font-weight="600" text-anchor="start" fill="#183749">训练损失</text>
+<line x1="214" y1="95" x2="240" y2="95" stroke="#bc5320" stroke-width="4"/>
+<text x="248" y="101" font-size="18" font-weight="600" text-anchor="start" fill="#183749">验证损失</text>
+<line x1="77" y1="311" x2="517" y2="311" stroke="#dfe8eb" />
+<text x="67" y="316" font-size="15" font-weight="400" text-anchor="end" fill="#566978">0.00</text>
+<line x1="77" y1="266.5" x2="517" y2="266.5" stroke="#dfe8eb" />
+<text x="67" y="271.5" font-size="15" font-weight="400" text-anchor="end" fill="#566978">0.16</text>
+<line x1="77" y1="222" x2="517" y2="222" stroke="#dfe8eb" />
+<text x="67" y="227" font-size="15" font-weight="400" text-anchor="end" fill="#566978">0.32</text>
+<line x1="77" y1="177.5" x2="517" y2="177.5" stroke="#dfe8eb" />
+<text x="67" y="182.5" font-size="15" font-weight="400" text-anchor="end" fill="#566978">0.48</text>
+<line x1="77" y1="133" x2="517" y2="133" stroke="#dfe8eb" />
+<text x="67" y="138" font-size="15" font-weight="400" text-anchor="end" fill="#566978">0.64</text>
+<text x="77" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">1</text>
+<text x="169.63" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">5</text>
+<text x="285.42" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">10</text>
+<text x="331.74" y="339" font-size="16" font-weight="700" text-anchor="middle" fill="#006f62">12</text>
+<text x="401.21" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">15</text>
+<text x="517" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">20</text>
+<text x="297" y="364" font-size="15" font-weight="400" text-anchor="middle" fill="#536b79">训练轮次</text>
+<line x1="331.74" y1="133" x2="331.74" y2="311" stroke="#718b96" stroke-dasharray="5 4" stroke-width="1.5"/>
+<polyline id="train_loss" fill="none" stroke="#3266bd" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4" points="77,141.2 100.16,246.4 123.32,261.29 146.47,269.2 169.63,275.52 192.79,278.85 215.95,282.11 239.11,285.76 262.26,287.34 285.42,289.52 308.58,291.04 331.74,291.69 354.89,295.18 378.05,295.52 401.21,296.48 424.37,294.81 447.53,298.38 470.68,299.21 493.84,299.47 517,300.23"/>
+<circle cx="331.74" cy="291.69" r="5" fill="#3266bd" stroke="white" stroke-width="1.6"/>
+<circle cx="517" cy="300.23" r="5" fill="#3266bd" stroke="white" stroke-width="1.6"/>
+<polyline id="val_loss" fill="none" stroke="#bc5320" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4" points="77,240.15 100.16,257.99 123.32,268.07 146.47,274.63 169.63,277.27 192.79,280 215.95,280.9 239.11,285.63 262.26,282.64 285.42,285.17 308.58,284.59 331.74,289.63 354.89,283.34 378.05,286.66 401.21,284.01 424.37,289.08 447.53,288.33 470.68,286.37 493.84,288.39 517,282.56"/>
+<circle cx="331.74" cy="289.63" r="5" fill="#bc5320" stroke="white" stroke-width="1.6"/>
+<circle cx="517" cy="282.56" r="5" fill="#bc5320" stroke="white" stroke-width="1.6"/>
+<text x="340.74" y="159" font-size="16" font-weight="600" text-anchor="start" fill="#006f62">第 12 轮</text>
+<line x1="628" y1="95" x2="654" y2="95" stroke="#006f62" stroke-width="4"/>
+<text x="662" y="101" font-size="18" font-weight="600" text-anchor="start" fill="#183749">验证宏 F1</text>
+<line x1="628" y1="311" x2="1068" y2="311" stroke="#dfe8eb" />
+<text x="618" y="316" font-size="15" font-weight="400" text-anchor="end" fill="#566978">90%</text>
+<line x1="628" y1="266.5" x2="1068" y2="266.5" stroke="#dfe8eb" />
+<text x="618" y="271.5" font-size="15" font-weight="400" text-anchor="end" fill="#566978">92.5%</text>
+<line x1="628" y1="222" x2="1068" y2="222" stroke="#dfe8eb" />
+<text x="618" y="227" font-size="15" font-weight="400" text-anchor="end" fill="#566978">95%</text>
+<line x1="628" y1="177.5" x2="1068" y2="177.5" stroke="#dfe8eb" />
+<text x="618" y="182.5" font-size="15" font-weight="400" text-anchor="end" fill="#566978">97.5%</text>
+<line x1="628" y1="133" x2="1068" y2="133" stroke="#dfe8eb" />
+<text x="618" y="138" font-size="15" font-weight="400" text-anchor="end" fill="#566978">100%</text>
+<text x="628" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">1</text>
+<text x="720.63" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">5</text>
+<text x="836.42" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">10</text>
+<text x="882.74" y="339" font-size="16" font-weight="700" text-anchor="middle" fill="#006f62">12</text>
+<text x="952.21" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">15</text>
+<text x="1068" y="339" font-size="16" font-weight="400" text-anchor="middle" fill="#536b79">20</text>
+<text x="848" y="364" font-size="15" font-weight="400" text-anchor="middle" fill="#536b79">训练轮次</text>
+<line x1="882.74" y1="133" x2="882.74" y2="311" stroke="#718b96" stroke-dasharray="5 4" stroke-width="1.5"/>
+<polyline id="val_f1" fill="none" stroke="#006f62" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4" points="628,291.1 651.16,246.63 674.32,221.86 697.47,212.04 720.63,204.35 743.79,205.84 766.95,204.74 790.11,175.5 813.26,186.65 836.42,185.64 859.58,179.44 882.74,156.86 905.89,174.14 929.05,165.02 952.21,170.16 975.37,171.9 998.53,163.7 1021.68,178.55 1044.84,177.3 1068,173.43"/>
+<circle cx="882.74" cy="156.86" r="5" fill="#006f62" stroke="white" stroke-width="1.6"/>
+<circle cx="1068" cy="173.43" r="5" fill="#006f62" stroke="white" stroke-width="1.6"/>
+<text x="882.74" y="119" font-size="18" font-weight="700" text-anchor="middle" fill="#006f62">最佳 98.66%</text>
+<text x="1083" y="145" font-size="17" font-weight="700" text-anchor="end" fill="#006f62">97.73%</text>
+</g></svg>

@@ -4,11 +4,34 @@
 
 手写的 **⊂** 和 **⊆** 可能只差一条短横。把图像缩小到 24 × 24 后，这条线可能只剩一行浅色像素。卷积网络能否保留这样的细节？如果再告诉模型每一行、每一列有多少笔迹，它能否更准确地区分这些符号？
 
-[快速开始](#快速开始) · [实验设计与逐类统计](docs/experiments.md) · [真实笔迹](data/handwriting) · [清洗记录](data/annotations/H6-94F7C3667A) · [复现实验](docs/reproduction.md) · [参与贡献](CONTRIBUTING.md)
+[可视化训练面板](#实验特色可视化训练面板) · [快速开始](#快速开始) · [实验设计与逐类统计](docs/experiments.md) · [真实笔迹](data/handwriting) · [清洗记录](data/annotations/H6-94F7C3667A) · [复现实验](docs/reproduction.md) · [参与贡献](CONTRIBUTING.md)
 
 ![四个易混淆符号及其行列投影，右侧为行均值，上方为列均值](results/figures/行列投影示意.png)
 
 *图中示例来自 Martin Thoma 发布的 [HASYv2](https://zenodo.org/records/259444)。右侧绿色条显示各行的笔迹强度，上方蓝色条显示各列的笔迹强度。*
+
+## 实验特色：可视化训练面板
+
+**为什么训练了 20 轮，却保留第 12 轮的权重？** 在 [训练面板](tools/training_panel.py) 中选择 `E2_42`（基础 CNN，随机种子 42），点击 **回放首轮**，就能用真实日志重看模型学习的过程。回放无需重新训练，也不会写入重训目录。
+
+![首轮 E2_42 的损失与验证宏 F1 曲线。第 12 轮验证宏 F1 达到 98.66%，第 20 轮回落至 97.73%。](docs/figures/E2_42-replay.svg)
+
+上图根据 [20 轮训练日志](results/runs/E2_42/history.json) 绘制。第 12 轮到第 20 轮，训练损失从 0.0694 降到 0.0387，验证宏 F1 却从 98.66% 降到 97.73%。面板用虚线标出截至当前的最佳轮次。[训练程序](src/train.py)按验证宏 F1 最高选取权重，并列时优先选择验证损失更低的一轮。公开测试集和真实笔迹均不参与选轮。
+
+| 面板操作 | 可以观察或核对什么 |
+| --- | --- |
+| **回放首轮** | 切换 7 种配置和 3 个种子，回看任意一组历史曲线。鼠标悬停可查看每轮数值。 |
+| **开始单组训练** | 每轮结束后更新训练与验证损失、训练与验证准确率、验证宏 F1，并显示当前最佳轮次。 |
+| **补齐 21 组** | 逐组训练，跳过已验证的结果。选择 **本组结束后暂停** 可在当前组完成后停下，下次继续剩余组。 |
+| **公开评估与审计** | 21 组全部验证通过后启用。在固定的 848 张公开测试图上生成预测，重新加载权重并核对逐图结果。 |
+
+### 在 Windows 上打开面板
+
+1. 按[快速开始](#快速开始)克隆仓库并安装依赖。使用带有 Tkinter 的 Python，进入仓库根目录，双击 [打开训练面板.cmd](打开训练面板.cmd)。启动器默认使用 `D:\Anaconda\pythonw.exe`，安装位置不同时请修改其中的 `GUI_PY`，或在已安装依赖的环境中运行 `python -B tools/training_panel.py`。
+2. **只看回放**时，直接选择 `E2_42` 并点击 **回放首轮**。新克隆的仓库没有本地清洗副本，面板会提示检查数据，此时仍可回放。
+3. **准备重训**时，先退出回放。首次使用请按[清洗后重训](docs/reproduction.md#清洗后重训)生成 `workspaces/clean-v1`，再重新打开面板。已有副本且核验通过时，直接点击 **开始单组训练**。新权重和报告写入 `workspaces/clean-v1/results/`，首轮归档保留在 `results/`。
+
+> 面板与命令行使用同一套 MiniDL 训练、评估和审计脚本。请勿同时向同一工作区启动两次训练。意外中断的组需要先备份未完成目录，再从第 1 轮重跑该组。80 张真实笔迹留到权重和指标锁定后[独立外测](docs/reproduction.md#锁定后再做真实外测)。
 
 ## 当前进度
 
@@ -43,7 +66,7 @@ python -B src/collect.py
 | [src](src) | [预处理](src/prepare.py) → [模型与训练](src/train.py) → [评估](src/evaluate.py) → [审计](src/audit.py) · [绘图](src/figures.py) |
 | [MiniDL](MiniDL) | 唯一运行框架，包含 [G04 矩阵与形状操作](MiniDL/docs/tasks/G04.md)、自动微分及测试 |
 | [data/hasy8](data/hasy8) · [data/handwriting](data/handwriting) | 公开训练与测试数据、独立外测原件及配对复核记录 |
-| [tools](tools) | [手写采集页](tools/collector/index.html) · [初标与汇总](tools/annotation) · [独立复标](tools/annotation/review) |
+| [tools](tools) | [可视化训练面板](tools/training_panel.py) · [手写采集页](tools/collector/index.html) · [初标与汇总](tools/annotation) · [独立复标](tools/annotation/review) |
 | [results](results) | [首轮权重和日志](results/runs) · [逐图预测](results/public) · [图表](results/figures) · [收件统计](results/handwriting/summary.json) |
 | [docs](docs) · [tests](tests) | 实验原理、复现说明、[AI 使用记录](docs/ai-review.md)和项目测试 |
 | [archive](archive) | 课程模板及原版组内材料。历史文件保留旧路径，当前运行命令见本页 |
@@ -64,7 +87,7 @@ flowchart TD
     H --> I["28 张分歧已裁定 · 保留 8 / 改标 7 / 剔除 13"]
     I --> J["清洗后训练集 6,854 张"]
     G --> R
-    J --> K["按原配置重训 · 待完成"]
+    J --> K["按原配置重训 · 面板逐轮显示曲线 · 待完成"]
     D --> K
     K --> M["锁定各配置对应的权重和指标"]
     M --> N["公开测试复核"]
