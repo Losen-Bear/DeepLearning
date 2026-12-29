@@ -14,3 +14,10 @@ data/annotations/**/*.json -text
 # Preserve the published clean run byte for byte on Windows and Linux.
 experiments/clean-v1/**/*.json -text whitespace=cr-at-eol
 experiments/clean-v1/**/*.csv -text whitespace=cr-at-eol
+
+# Keep archive checksums independent of local line endings.
+docs/atlas/**/*.svg binary linguist-generated=true
+docs/atlas/*.csv -text whitespace=cr-at-eol
+docs/atlas/index.html text eol=lf
+docs/atlas/SHA256SUMS text eol=lf
+tools/atlas-template.html text eol=lf

@@ -1,6 +1,6 @@
 # 清洗后重训与公开评估 · clean-v1
 
-[项目首页](../../README.md) · [实验原理与首轮基准](../../docs/experiments.md) · [复现步骤](../../docs/reproduction.md) · [人工裁定](../../data/annotations/H6-94F7C3667A)
+[项目首页](../../README.md) · [首轮与重训全套图片](../../docs/atlas/README.md) · [实验原理与首轮基准](../../docs/experiments.md) · [复现步骤](../../docs/reproduction.md) · [人工裁定](../../data/annotations/H6-94F7C3667A)
 
 **2026-12-29，21 组重训和公开审计全部完成。** 本页只报告 HASYv2 第 6 折八类符号在 848 张公开测试图上的结果。80 张自采笔迹尚未外测。
 

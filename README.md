@@ -4,11 +4,17 @@
 
 手写的 **⊂** 和 **⊆** 可能只差一条短横。把图像缩小到 24 × 24 后，这条线可能只剩一行浅色像素。卷积网络能否保留这样的细节？如果再告诉模型每一行、每一列有多少笔迹，它能否更准确地区分这些符号？
 
-[清洗后公开结果](#清洗后公开结果) · [组员查阅指南](experiments/clean-v1/README.md) · [可视化训练面板](#实验特色可视化训练面板) · [快速开始](#快速开始) · [实验设计与逐类统计](docs/experiments.md) · [真实笔迹](data/handwriting) · [清洗记录](data/annotations/H6-94F7C3667A) · [复现实验](docs/reproduction.md) · [参与贡献](CONTRIBUTING.md)
+[训练图集](docs/atlas/README.md) · [清洗后公开结果](#清洗后公开结果) · [组员查阅指南](experiments/clean-v1/README.md) · [可视化训练面板](#实验特色可视化训练面板) · [快速开始](#快速开始) · [实验设计与逐类统计](docs/experiments.md) · [真实笔迹](data/handwriting) · [清洗记录](data/annotations/H6-94F7C3667A) · [复现实验](docs/reproduction.md) · [参与贡献](CONTRIBUTING.md)
 
 ![四个易混淆符号及其行列投影，右侧为行均值，上方为列均值](results/figures/行列投影示意.png)
 
 *图中示例来自 Martin Thoma 发布的 [HASYv2](https://zenodo.org/records/259444)。右侧绿色条显示各行的笔迹强度，上方蓝色条显示各列的笔迹强度。*
+
+## 论文与答辩图集
+
+[全部图表与数据出处](docs/atlas/README.md) · [两轮成绩](docs/atlas/overview/04-public.png) · [消融对照](docs/atlas/overview/05-ablation.png) · [E6 学习曲线](docs/atlas/overview/model-E6.png) · [逐轮原值](docs/atlas/epochs.csv)
+
+图集覆盖首轮和清洗后共 **42 组训练、840 轮记录**，含 230 张 16∶9 高清 PNG 和 20 份汇总图 SVG。下载仓库后双击 [docs/atlas/index.html](docs/atlas/index.html)，按版本、模型、种子筛选曲线、逐轮数值、混淆矩阵、全部错例和逐图概率。图片由日志和评估记录重绘，保留原始数据路径。真实笔迹外测另行报告。
 
 ## 清洗后公开结果
 
