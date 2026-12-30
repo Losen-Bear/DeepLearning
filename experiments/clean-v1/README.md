@@ -2,7 +2,7 @@
 
 [项目首页](../../README.md) · [首轮与重训全套图片](../../docs/atlas/README.md) · [实验原理与首轮基准](../../docs/experiments.md) · [复现步骤](../../docs/reproduction.md) · [人工裁定](../../data/annotations/H6-94F7C3667A)
 
-**2026-12-29，21 组重训和公开审计全部完成。** 本页只报告 HASYv2 第 6 折八类符号在 848 张公开测试图上的结果。80 张自采笔迹尚未外测。
+**2026-12-29，21 组重训和公开审计全部完成。** 本页只报告 HASYv2 第 6 折八类符号在 848 张公开测试图上的结果。自采 80 张笔迹的独立结果见[外测报告](../external-v1/README.md)。
 
 ## 组员从哪里开始
 
@@ -78,8 +78,8 @@
 
 ![E6 种子 42 的六个公开测试错例](results/figures/E6-42-误例选读.png)
 
-## 下一项实验
+## 关联实验
 
-先由小组确认 [21 组权重清单](results/audit.json)及外测方案。按[外测步骤](../../docs/reproduction.md#锁定后再做真实外测)在新目录运行收件核验，检查通过后统一评估，报告每位书写者的分母和正确数、各类 F1 及三个种子的波动。外测结果不能用于重新选轮或调参。
+[21 份权重](results/audit.json)按相同种子用于[独立外测](../external-v1/README.md)。E6 公开测试的平均宏 F1 为 96.28%，在 80 张笔迹上为 100%。两批数据的规模和类别分布不同，外测结果未用于重新选轮或调参。
 
 图像及衍生数据来自 Martin Thoma 的 [HASYv2](https://zenodo.org/records/259444)，数据库沿用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。其他材料见[项目来源与许可](../../README.md#来源与许可)。

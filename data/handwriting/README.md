@@ -15,7 +15,7 @@
 - [离线采集工具](../../tools/collector/index.html) 导出的 `inkmath-04/v1` JSON 含书写者代号、会话编号、保存时间与 `samples`。每格包括顺序、目标符号、笔画点列和时间。复核件增加复核者、独立标签和复核时间。
 - [收件程序](../../src/collect.py) 将原件与复核件逐对核对，检查 A → B → C → D → E → A 的复核关系、会话唯一性、16 格顺序与坐标。点坐标范围为 0 至 1000。轨迹绘制后等比例裁剪居中为 24 × 24 灰度图。
 - 标签不符、无法辨认、与公开输入像素完全相同的样本会被隔离。组内像素完全相同的副本全部隔离。逐像素检查无法排除近似重复。每类各 10 张通过，[原件及复核件 SHA-256](../../results/handwriting/summary.json) 可用于核对发布版本。
-- 从仓库根目录运行 `python -B src/collect.py`，在 `outputs/` 查看笔迹核对 HTML、收件 CSV、汇总 JSON 和 `verified.npz`。外测前需固定模型，具体见[复现说明](../../docs/reproduction.md)。
+- 从仓库根目录运行 `python -B src/collect.py`，在 `outputs/` 查看笔迹核对 HTML、收件 CSV、汇总 JSON 和 `verified.npz`。小组已完成[正式外测](../../experiments/external-v1/README.md)，具体见[复现说明](../../docs/reproduction.md)。
 
 ## 使用边界
 

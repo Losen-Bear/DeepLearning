@@ -4,17 +4,39 @@
 
 手写的 **⊂** 和 **⊆** 可能只差一条短横。把图像缩小到 24 × 24 后，这条线可能只剩一行浅色像素。卷积网络能否保留这样的细节？如果再告诉模型每一行、每一列有多少笔迹，它能否更准确地区分这些符号？
 
-[训练图集](docs/atlas/README.md) · [清洗后公开结果](#清洗后公开结果) · [组员查阅指南](experiments/clean-v1/README.md) · [可视化训练面板](#实验特色可视化训练面板) · [快速开始](#快速开始) · [实验设计与逐类统计](docs/experiments.md) · [真实笔迹](data/handwriting) · [清洗记录](data/annotations/H6-94F7C3667A) · [复现实验](docs/reproduction.md) · [参与贡献](CONTRIBUTING.md)
+[三阶段实验索引](experiments/README.md) · [独立外测报告](experiments/external-v1/README.md) · [训练图集](docs/atlas/README.md) · [可视化面板](#实验特色可视化训练面板) · [快速开始](#快速开始) · [项目结构](#项目结构) · [实验原理](docs/experiments.md) · [复现指南](docs/reproduction.md)
+
+**核心实验已完成。** 七种配置、三个种子，两轮共训练 42 次。第二轮的 21 份权重同时用于公开测试和真实笔迹外测。
+
+| 阶段 | 主要发现 | 组员入口 |
+| --- | --- | --- |
+| 首轮公开基准 | 在 848 张测试图上，基础 CNN 的宏 F1 比 MLP 高约 2.19 个百分点。 | [首轮结果](#首轮公开实验结果) · [两轮图集](docs/atlas/README.md) |
+| 人工清洗与重训 | 改标 7 张，剔除 13 张。清洗后 E6 公开准确率最高，C1 宏 F1 略高。 | [人工裁定](data/annotations/H6-94F7C3667A) · [清洗后报告](experiments/clean-v1/README.md) |
+| 独立外测 | E6 三个种子均答对 80/80。C1 依次答对 78、77、79 张。 | [逐组报告](experiments/external-v1/README.md) · [下载外测包](experiments/external-v1/outputs/G04-external-v1.zip) |
 
 ![四个易混淆符号及其行列投影，右侧为行均值，上方为列均值](results/figures/行列投影示意.png)
 
 *图中示例来自 Martin Thoma 发布的 [HASYv2](https://zenodo.org/records/259444)。右侧绿色条显示各行的笔迹强度，上方蓝色条显示各列的笔迹强度。*
 
+## 泛化与错误案例
+
+[分析报告](experiments/generalization/README.md) · [离线交互报告](experiments/generalization/G04-generalization.html) · [逐图配对](experiments/generalization/discordant.csv) · [全部误判](experiments/generalization/errors.csv)
+
+下载交互报告并在浏览器打开，可切换全部 79 张出现过误判的样本，逐组查看预测和概率。E6 比 C1 在外测中多答对的 6 次预测仅涉及 4 张图。在公开测试上，E6 有 9 次单独答对，C1 有 8 次单独答对。
+
+## 真实笔迹外测结果
+
+![七种配置在公开测试和真实笔迹上的宏 F1、准确率及差值](experiments/external-v1/outputs/figures/01-generalization.png)
+
+**双投影的效果随测试集而变。** 在同样的平移增强下，E6 相比 C1 的平均宏 F1 在公开测试集上低约 0.005 个百分点，在外测集上高约 2.538 个百分点。外测仅有 5 位书写者，每人 16 张图，均按提示书写。该结果无法直接推广到更多书写者或自由书写场景。
+
+21 组模型反复使用同一批 80 张图。1,680 次预测中共有 26 次错误，集中在 9 张笔迹上。详见[逐图错例与混淆矩阵](experiments/external-v1/README.md#9-张出现过误判的笔迹)、[逐人统计](experiments/external-v1/outputs/external/by-writer.csv)和[消融对照](experiments/external-v1/outputs/figures/外测配对.csv)。
+
 ## 论文与答辩图集
 
 [全部图表与数据出处](docs/atlas/README.md) · [两轮成绩](docs/atlas/overview/04-public.png) · [消融对照](docs/atlas/overview/05-ablation.png) · [E6 学习曲线](docs/atlas/overview/model-E6.png) · [逐轮原值](docs/atlas/epochs.csv)
 
-图集覆盖首轮和清洗后共 **42 组训练、840 轮记录**，含 230 张 16∶9 高清 PNG 和 20 份汇总图 SVG。下载仓库后双击 [docs/atlas/index.html](docs/atlas/index.html)，按版本、模型、种子筛选曲线、逐轮数值、混淆矩阵、全部错例和逐图概率。图片由日志和评估记录重绘，保留原始数据路径。真实笔迹外测另行报告。
+图集覆盖首轮和清洗后共 **42 组训练、840 轮记录**，含 230 张 16∶9 高清 PNG 和 20 份汇总图 SVG。下载仓库后双击 [docs/atlas/index.html](docs/atlas/index.html)，按版本、模型、种子筛选曲线、逐轮数值、混淆矩阵、全部错例和逐图概率。图片由日志和评估记录重绘，保留原始数据路径。另见[真实笔迹外测图表](experiments/external-v1/outputs/figures)。
 
 ## 清洗后公开结果
 
@@ -50,6 +72,17 @@
 | **开始单组训练** | 每轮结束后更新训练与验证损失、训练与验证准确率、验证宏 F1，并显示当前最佳轮次。 |
 | **补齐 21 组** | 逐组训练，跳过已验证的结果。选择 **本组结束后暂停** 可在当前组完成后停下，下次继续剩余组。 |
 | **公开评估与审计** | 21 组全部验证通过后启用。在固定的 848 张公开测试图上生成预测，重新加载权重并核对逐图结果。 |
+| **真实笔迹外测** | 使用独立工作区核对 80 张笔迹，确认后对 21 组归档权重做一次外测，可查看逐图概率、错例和按人统计。 |
+
+### 真实笔迹外测面板
+
+双击 [打开真实笔迹外测.cmd](打开真实笔迹外测.cmd)，或在训练面板顶部点击 **真实笔迹外测**。也可运行 `python -B tools/external_panel.py`。新克隆的仓库自动打开只读归档，已有本地外测目录时优先读取本地记录。
+
+- **泛化对比** 查看两种测试集的成绩和 E6 与 C1 的同种子差值。
+- **笔迹与预测** 按人、模型、种子筛选。点击笔迹查看预测类别与八类概率，选择「仅错例」检查误判。
+- **混淆矩阵** 查看每人正确数和逐类 F1。点击「结果目录」查看[完整数据与压缩包](docs/reproduction.md#外测面板的结果文件)。
+
+复核已上传的结果请运行 `python -B src/verify_external.py`。如需了解首次运行过程，请读[外测复现步骤](docs/reproduction.md#锁定后再做真实外测)。
 
 ### 在 Windows 上打开面板
 
@@ -57,18 +90,18 @@
 2. **只看回放**时，直接选择 `E2_42` 并点击 **回放首轮**。新克隆的仓库没有本地清洗副本，面板会提示检查数据，此时仍可回放。
 3. **准备重训**时，先退出回放。首次使用请按[清洗后重训](docs/reproduction.md#清洗后重训)生成 `workspaces/clean-v1`，再重新打开面板。已有副本且核验通过时，直接点击 **开始单组训练**。新权重和报告写入 `workspaces/clean-v1/results/`，首轮归档保留在 `results/`。
 
-> 面板与命令行使用同一套 MiniDL 训练、评估和审计脚本。请勿同时向同一工作区启动两次训练。意外中断的组需要先备份未完成目录，再从第 1 轮重跑该组。80 张真实笔迹留到权重和指标锁定后[独立外测](docs/reproduction.md#锁定后再做真实外测)。
+> 面板与命令行使用同一套 MiniDL 训练、评估和审计脚本。请勿同时向同一工作区启动两次训练。意外中断的组需要先备份未完成目录，再从第 1 轮重跑该组。已发布结果可直接查阅。
 
-## 当前进度
+## 数据与质量控制
 
-| 数据与实验 | 已验证的结果 | 下一步 |
+| 数据与实验 | 已验证的结果 | 关联记录 |
 | --- | --- | --- |
 | [HASYv2 第 6 折](data/hasy8) | 6,867 张训练、764 张验证、848 张测试。7 种配置 × 3 个种子，21 份权重已逐图复核 | 保留首轮基准以便配对比较 |
 | [公开训练图抽检](tools/annotation) | 800 张初标，772 张与原标签一致，13 张选了其他符号，15 张无法辨认 | 28 张已全部复标并裁定 |
 | [训练集清洗](data/annotations/H6-94F7C3667A) | 800 张中保留原标 780 张、改标 7 张、剔除 13 张。清洗后训练集 **6,854 张** | 已完成重训，见[逐组对比](experiments/clean-v1/results/paired.csv) |
-| [真实手写符号](data/handwriting) | 5 份采集原件与 5 份复核件配对一致。80 张通过，每类 10 张，隔离 0 张 | 锁定训练集、权重与指标后再做独立外测 |
+| [真实手写符号](data/handwriting) | 5 份采集原件与 5 份复核件配对一致。80 张通过，每类 10 张，隔离 0 张 | [外测锁定记录](experiments/external-v1/locked.json) |
 
-**80/80 是提示与同伴盲审的一致数。模型尚未在这批笔迹上正式评估。** 真实笔迹只用于独立外测，不参与训练、选轮或调参。
+盲审一致数和模型正确数分别由[收件统计](results/handwriting/summary.json)与[模型预测](experiments/external-v1/outputs/external)计算。 真实笔迹只用于独立外测，不参与训练、选轮或调参。
 
 ## 快速开始
 
@@ -81,10 +114,11 @@ python -m pip install -r requirements.txt
 python -B src/check_math.py
 python -B src/audit.py
 python -B src/verify_clean.py
+python -B src/verify_external.py
 python -B src/collect.py
 ```
 
-第一项检查七种模型的梯度。首轮审计应显示 `8479 images, 21 runs`，第二轮应显示 `8466 images, 21 runs`，并通过配对核验。收件检查应显示收到 80、可用 80，可打开本地 `outputs/笔迹核对.html` 逐张查看。所有命令默认从仓库根目录执行。
+第一项检查七种模型的梯度。首轮审计应显示 `8479 images, 21 runs`，第二轮应显示 `8466 images, 21 runs`，并通过配对核验。外测复核应显示 `1680 predictions, 26 errors on 9 images`。收件检查应显示收到 80、可用 80，可打开本地 `outputs/笔迹核对.html` 逐张查看。所有命令默认从仓库根目录执行。
 
 ## 项目结构
 
@@ -93,9 +127,10 @@ python -B src/collect.py
 | [src](src) | [预处理](src/prepare.py) → [模型与训练](src/train.py) → [评估](src/evaluate.py) → [审计](src/audit.py) · [绘图](src/figures.py) |
 | [MiniDL](MiniDL) | 唯一运行框架，包含 [G04 矩阵与形状操作](MiniDL/docs/tasks/G04.md)、自动微分及测试 |
 | [data/hasy8](data/hasy8) · [data/handwriting](data/handwriting) | 公开训练与测试数据、独立外测原件及配对复核记录 |
-| [tools](tools) | [可视化训练面板](tools/training_panel.py) · [手写采集页](tools/collector/index.html) · [初标与汇总](tools/annotation) · [独立复标](tools/annotation/review) |
+| [tools](tools/README.md) | [外测面板](tools/external_panel.py) · [可视化训练面板](tools/training_panel.py) · [手写采集页](tools/collector/index.html) · [初标与汇总](tools/annotation) · [独立复标](tools/annotation/review) |
 | [results](results) | [首轮权重和日志](results/runs) · [逐图预测](results/public) · [图表](results/figures) · [收件统计](results/handwriting/summary.json) |
 | [experiments/clean-v1](experiments/clean-v1) | [清洗数据](experiments/clean-v1/data/hasy8) · [权重与日志](experiments/clean-v1/results/runs) · [公开预测](experiments/clean-v1/results/public) · [图表](experiments/clean-v1/results/figures) |
+| [experiments/external-v1](experiments/external-v1) | [21 组外测预测](experiments/external-v1/outputs/external) · [图表](experiments/external-v1/outputs/figures) · [只读核验](src/verify_external.py) |
 | [docs](docs) · [tests](tests) | 实验原理、复现说明、[AI 使用记录](docs/ai-review.md)和项目测试 |
 | [archive](archive) | 课程模板及原版组内材料。历史文件保留旧路径，当前运行命令见本页 |
 
@@ -121,7 +156,7 @@ flowchart TD
     N --> M["小组确认外测权重清单与指标"]
     E --> N
     O["真实笔迹 · 80 张通过"] --> P["同伴盲审、去重和隔离"]
-    P --> Q["独立外测 · 待开展"]
+    P --> Q["独立外测 · 21 组已完成"]
     M --> Q
     N --> R["比较各类 F1、混淆、错例与运行波动"]
     Q --> R
@@ -149,11 +184,11 @@ C1 是看到 E1–E6 的公开结果后追加的探索性实验。三次训练�
 
 [训练曲线](results/figures/E6-训练曲线.png) · [混淆矩阵](results/figures/E6-42-混淆矩阵.png) · [误例分析与模型推导](docs/experiments.md)
 
-## 下一步
+## 论文与答辩
 
-1. 组内核对[重训审计清单](experiments/clean-v1/results/audit.json)和[配对分析](experiments/clean-v1/README.md)。写报告时保留[两条裁定理由的文字差异](data/annotations/H6-94F7C3667A)及两轮环境差异。
-2. 在看真实笔迹成绩前，确认 21 份权重、主指标宏 F1、辅助指标准确率及按人统计方法。按[独立外测步骤](docs/reproduction.md#锁定后再做真实外测)在独立目录完成一次评估。
-3. 报告各书写者正确数、分母、逐类 F1 和错例，说明 5 人、80 张的小样本限制。不要用外测集调参或更换权重。
+1. 引用[配对分析](experiments/clean-v1/README.md)时，说明[两条裁定理由的文字差异](data/annotations/H6-94F7C3667A)及两轮环境差异。
+2. 将[公开消融](docs/atlas/overview/05-ablation.png)与[外测配对图](experiments/external-v1/outputs/figures/02-paired.png)并排展示，说明双投影在两个数据集上的结果不同。
+3. 用 [C1 种子 137 的三张错例](experiments/external-v1/outputs/figures/C1_137/errors-01.png)解释 ⊂ 与 ⊆ 的混淆，并交代样本规模。后续改进使用新的留出样本验证，避免用本次外测反向调参。
 
 ## 来源与许可
 

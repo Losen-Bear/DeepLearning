@@ -10,6 +10,7 @@ python -B -m pytest -q tests
 python -B src/check_math.py
 python -B src/audit.py
 python -B src/verify_clean.py
+python -B src/verify_external.py
 cd MiniDL
 python -B -m pytest -q tests/groups tests/integration
 ```

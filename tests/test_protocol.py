@@ -54,7 +54,8 @@ def test_blind_tasks():
 
 
 def test_docs_links():
-    for p in [ROOT / "README.md", ROOT / "data/handwriting/README.md", *ROOT.glob("docs/*.md")]:
+    for p in [ROOT / "README.md", ROOT / "data/handwriting/README.md", ROOT / "tools/README.md",
+              *ROOT.glob("experiments/**/README.md"), *ROOT.glob("docs/*.md")]:
         for link in re.findall(r"\]\(([^)]+)\)", p.read_text("utf8")):
             if not link.startswith(("https:", "http:", "#")):
                 assert (p.parent / link.split("#")[0]).exists(), (p, link)

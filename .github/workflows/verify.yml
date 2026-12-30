@@ -19,6 +19,7 @@ jobs:
       - run: python -B src/check_math.py
       - run: python -B src/audit.py
       - run: python -B src/verify_clean.py
+      - run: python -B src/verify_external.py
       - run: python -B src/atlas.py --check
       - run: python -B -m pytest -q tests/groups tests/integration
         working-directory: MiniDL

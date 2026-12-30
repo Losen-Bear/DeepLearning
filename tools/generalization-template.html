@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>G04 · 泛化能力与错误案例分析</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;color:#132f43;background:#f3f6f7;font:16px/1.83 'Microsoft YaHei UI',system-ui,sans-serif}
+a{color:#07685d;text-decoration-thickness:1px;text-underline-offset:4px}nav{background:#112f41;color:white;position:sticky;top:0;z-index:2}
+nav div{display:flex;max-width:1150px;margin:auto;align-items:center;padding:14px 24px;gap:25px}nav strong{margin-right:auto;color:#89e6d1;letter-spacing:1.4px}nav a{color:white;font-size:14px;text-decoration:none}
+main{max-width:1130px;padding:0 38px 60px;margin:auto;background:white}
+h1{margin:0;padding:41px 0 7px;font-size:clamp(26px,3vw,39px);letter-spacing:.5px;line-height:1.4}
+h1+p{font-size:18px;line-height:1.85;margin:14px 0}h1+p strong{color:#007264}
+h2{border-top:1px solid #d6e1e6;margin-top:38px;padding-top:27px;font-size:23px;line-height:1.55}
+p{margin:16px 0}img{width:100%;display:block;border:1px solid #dfe8eb;border-radius:8px}
+.wrap{overflow:auto;margin:21px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px 11px;white-space:nowrap;text-align:left}th{color:white;background:#173b4c}td{border-bottom:1px solid #e5ecef}tr:nth-child(2n){background:#f1f6f7}tr:hover{background:#dff2ee}
+.wrap table td:last-child{white-space:normal;min-width:102px}code{background:#edf4f5;padding:3px 5px;word-break:break-word;font-size:14px}.data{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}.data a,.chip{border-radius:5px;text-decoration:none;background:#e8f4f2;color:#006d60;padding:5px 11px;font-size:13px;font-weight:600}
+#gallery{background:#eef4f5;padding:24px;border-radius:12px;margin:24px 0}#gallery h2{margin:0;padding:0;border:none}#gallery p{font-size:14px;color:#486276;margin:10px 0 16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#41596a;font-weight:bold}select,button{font:inherit;background:white;color:#173b4c;border:1px solid #c7d5dc;padding:7px;border-radius:5px;cursor:pointer}button:hover,button:focus-visible{background:#d9f1ec}
+.filters,.shortcuts{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.filters label:nth-child(2){flex:1;min-width:180px}.filters select{width:100%;font-size:15px;height:41px}.filters button{height:41px;padding:0 15px}.shortcuts{margin:15px 0;font-size:13px}
+.case{display:grid;grid-template-columns:1fr 1.6fr 1.22fr;gap:12px}.pane{background:#fff;border-radius:8px;padding:15px;min-width:0}
+canvas{display:block;width:135px;max-width:100%;height:auto;image-rendering:pixelated;margin:12px auto}.center{text-align:center}.small{font-size:13px;color:#506573}.bars>div{display:grid;grid-template-columns:28px 1fr 63px;gap:6px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#eff3f5}.bar i{display:block;height:100%;background:#859fae}.bars span:last-child{text-align:right}
+.good{color:#007364}.bad{color:#ae422b}.grid{display:grid;grid-template-columns:38px repeat(3,1fr);gap:4px;text-align:center;font-size:13px;align-items:center}
+.grid button{line-height:1.15;padding:6px 1px;border:1px solid transparent;font-size:14px;font-weight:bold}
+.grid .bad{background:#fee8df}.grid .good{background:#e3f5ef}.grid .sel{border:2px solid #11374b;padding:5px 0}.pane h3{font-size:16px;margin:0 0 6px}#hint{margin-bottom:0!important}
+@media(max-width:850px){main{padding:0 17px 45px}.case{grid-template-columns:1fr 1fr}.pane:last-child{grid-column:1/-1}nav div{gap:14px;padding:12px}nav strong{font-size:13px}#gallery{padding:14px}}
+@media(max-width:580px){nav a:nth-child(2){display:none}nav div{gap:10px}.case{display:block}.pane{margin-bottom:10px}body{font-size:15px}h2{font-size:19px}.filters label{width:100%}nav a{font-size:13px}}
+@media print{nav,.filters,.shortcuts,.data{display:none}body,main{background:white;font-size:11pt;padding:0}img,table,.case,h2{break-inside:avoid}h2{break-after:avoid}.wrap{overflow:visible}td,th{padding:5px;font-size:9pt;white-space:normal}th{color:#173b4c}#gallery{break-inside:avoid}.case{display:grid;grid-template-columns:1fr 1.7fr 1.2fr}.pane:last-child{grid-column:auto}.pane{padding:6px}.grid .sel{border-color:#132f43}}
+</style>
+<nav><div><strong>G04　/　手写数学符号</strong><a href="#s1">泛化表现</a><a href="#gallery">逐图查错</a><a href="#s5">按人分析</a><a href="#s6">论文结论</a></div></nav>
+<main>__ARTICLE__</main>
+<script>
+const cases=__CASES__, codes=['E1','E2','E3','E4','E5','E6','C1'], seeds=[42,137,2026], syms=Array.from('∈∉⊂⊆⊃⊇∃∄');
+const el=id=>document.getElementById(id), ds=el('ds'), pick=el('pick'), grid=el('grid'), img=el('ink');
+let group=[], job=17;
+function refresh(){
+ group=cases.filter(d=>d.domain===ds.value);
+ pick.replaceChildren(...group.map((d,i)=>new Option(d.id+'　·　标签 '+d.label+'　·　错 '+d.errors+' 次',i)));
+ pick.selectedIndex=0; render();
+}
+function render(){
+ const d=group[pick.selectedIndex], r=d.runs[job], p=r.slice(1), pred=syms[r[0]], ok=pred===d.label;
+ el('title').textContent=d.id+'  ·  标签 '+d.label;
+ el('err').textContent='21 组中有 '+d.errors+' 组判错';
+ const ctx=img.getContext('2d'), a=ctx.createImageData(24,24), buf=atob(d.pixels);
+ for(let i=0;i<576;i++){let v=255-buf.charCodeAt(i);a.data.set([v,v,v,255],4*i)}
+ ctx.putImageData(a,0,0);
+ const name=codes[Math.floor(job/3)]+'_'+seeds[job%3];
+ el('run').textContent=name+'　预测 '+pred+'　'+(ok?'正确':'误判');
+ el('run').className=ok?'good':'bad';
+ el('bars').innerHTML=p.map((v,i)=>{
+ const col=syms[i]===d.label?'#007364':i===r[0]?'#bd4b32':'#90a6af';
+ return '<div><span>'+syms[i]+'</span><div class="bar"><i style="width:'+v*100+'%;background:'+col+'"></i></div><span>'+(100*v).toFixed(2)+'%</span></div>'
+ }).join('');
+ grid.replaceChildren();
+ for(const label of ['组',...seeds]){let t=document.createElement('b');t.textContent=label;grid.append(t)}
+ d.runs.forEach((r,i)=>{
+ if(i%3===0){let t=document.createElement('b');t.textContent=codes[i/3];grid.append(t)}
+ const b=document.createElement('button');b.textContent=syms[r[0]];
+ b.className=(b.textContent===d.label?'good':'bad')+(i===job?' sel':'');
+ b.title=codes[Math.floor(i/3)]+'_'+seeds[i%3]+'　'+(100*r[r[0]+1]).toFixed(2)+'%';
+ b.setAttribute('aria-label',b.title+' 预测 '+b.textContent);b.onclick=()=>{job=i;render()};grid.append(b)
+ });
+ const a6=d.runs[15+job%3], c=d.runs[18+job%3], y=syms.indexOf(d.label)+1;
+ el('hint').textContent='同种子 '+seeds[job%3]+' · 真类 '+d.label+' 的预测概率　C1 '+(100*c[y]).toFixed(2)+'%　→　E6 '+(100*a6[y]).toFixed(2)+'%';
+}
+function jump(key,j){
+ const d=cases.find(v=>v.id===key);ds.value=d.domain;job=j;refresh();pick.selectedIndex=group.indexOf(d);render()
+}
+ds.onchange=refresh;pick.onchange=render;
+for(const [id,step] of [['prev',-1],['next',1]])el(id).onclick=()=>{pick.selectedIndex=(pick.selectedIndex+step+group.length)%group.length;render()};
+for(const [key,j] of [['D-16',17],['B-06',0],['B-10',19],['C-05',0],['v2-130572.png',15],['v2-126394.png',15]]){
+ let b=document.createElement('button'); b.textContent=key;b.onclick=()=>jump(key,j);el('quick').append(b)
+}
+jump('D-16',17);
+</script></html>

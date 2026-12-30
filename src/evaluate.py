@@ -3,7 +3,7 @@ from train import *
 import json, csv
 from prepare import SYMS, LOCAL
 def read(path):return json.loads(path.read_text(encoding='utf8'))
-def evaluate(external=False):
+def evaluate(external=False, on_run=None):
     if external:
         from collect import INBOX, fingerprint, verify_pairs
         verify_pairs()
@@ -44,6 +44,8 @@ def evaluate(external=False):
                 w=csv.writer(f);w.writerow(['id','label','prediction','confidence',*SYMS])
                 for a,l,h,p in zip(ids,y,pred,probs):
                     w.writerow([a,SYMS[l],SYMS[h],f'{p[h]:.7f}',*[f'{v:.8f}' for v in p]])
+            if on_run is not None:
+                on_run(f'{code}_{seed}', rank)
         item={'params':cfg['parameters'],'active':cfg['active'],'runs':runs}
         for key in ['accuracy','macro_f1','val_f1','seconds','f1','cm','pair_errors']:
             a=np.array([run[key] for run in runs])
