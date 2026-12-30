@@ -127,7 +127,7 @@ python -B src/collect.py
 | [src](src) | [预处理](src/prepare.py) → [模型与训练](src/train.py) → [评估](src/evaluate.py) → [审计](src/audit.py) · [绘图](src/figures.py) |
 | [MiniDL](MiniDL) | 唯一运行框架，包含 [G04 矩阵与形状操作](MiniDL/docs/tasks/G04.md)、自动微分及测试 |
 | [data/hasy8](data/hasy8) · [data/handwriting](data/handwriting) | 公开训练与测试数据、独立外测原件及配对复核记录 |
-| [tools](tools/README.md) | [外测面板](tools/external_panel.py) · [可视化训练面板](tools/training_panel.py) · [手写采集页](tools/collector/index.html) · [初标与汇总](tools/annotation) · [独立复标](tools/annotation/review) |
+| [tools](tools/README.md) | [外测面板](tools/external_panel.py) · [可视化训练面板](tools/training_panel.py) · [手写采集页](tools/collector/index.html) · [初标与汇总](tools/annotation) · [独立复标](tools/annotation/review) · [裁定工作台](tools/annotation/汇总与清洗/G04-第二轮复标与人工裁定.html) |
 | [results](results) | [首轮权重和日志](results/runs) · [逐图预测](results/public) · [图表](results/figures) · [收件统计](results/handwriting/summary.json) |
 | [experiments/clean-v1](experiments/clean-v1) | [清洗数据](experiments/clean-v1/data/hasy8) · [权重与日志](experiments/clean-v1/results/runs) · [公开预测](experiments/clean-v1/results/public) · [图表](experiments/clean-v1/results/figures) |
 | [experiments/external-v1](experiments/external-v1) | [21 组外测预测](experiments/external-v1/outputs/external) · [图表](experiments/external-v1/outputs/figures) · [只读核验](src/verify_external.py) |
