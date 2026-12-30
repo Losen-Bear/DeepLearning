@@ -34,6 +34,8 @@
 
 ## 论文与答辩图集
 
+[下载答辩精选图](docs/downloads/G04-论文与答辩精选图.zip)（20 组 PNG 与 SVG，4.5 MiB） · [下载完整离线图集](docs/downloads/G04-训练与评估完整图集.zip)（53.9 MiB，解压后打开 `index.html`）
+
 [全部图表与数据出处](docs/atlas/README.md) · [两轮成绩](docs/atlas/overview/04-public.png) · [消融对照](docs/atlas/overview/05-ablation.png) · [E6 学习曲线](docs/atlas/overview/model-E6.png) · [逐轮原值](docs/atlas/epochs.csv)
 
 图集覆盖首轮和清洗后共 **42 组训练、840 轮记录**，含 230 张 16∶9 高清 PNG 和 20 份汇总图 SVG。下载仓库后双击 [docs/atlas/index.html](docs/atlas/index.html)，按版本、模型、种子筛选曲线、逐轮数值、混淆矩阵、全部错例和逐图概率。图片由日志和评估记录重绘，保留原始数据路径。另见[真实笔迹外测图表](experiments/external-v1/outputs/figures)。
